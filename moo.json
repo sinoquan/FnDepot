@@ -11,7 +11,7 @@
   "apps": {
     "cowbutler": {
       "display_name": "牛管家",
-      "version": "1.0.21",
+      "version": "1.0.24",
       "platform": [
         "x86"
       ],
@@ -32,6 +32,18 @@
       "first_release_at": "2026-11-28T00:00:00+08:00",
       "updated_at": "2026-11-29T00:00:00+08:00",
       "releases": {
+        "1.0.24": {
+          "changelog": "1.0.24：修复「检查容器更新」单点脆弱——原单源查所有镜像，某仓库403/超时即漏报，改为候选源链逐个failover、全失败直连兜底。1.0.23：镜像加速源新增故障冷却熔断器——连续拉取失败3次自动踢出候选链、冷却后自动重试恢复。1.0.22：Docker守护进程三态控制（启动/重启/停止）+ 检查更新按钮改造 + 自动更新失败可补跑修复。另：联网代理迁移到软件设置页、左下角版本信息精简。",
+          "updated_at": "2026-11-29T00:00:00+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.24-x86_64.fpk",
+              "sha256": "ddac92229039df0412adabf0d3350df4e9d93656143430af0681df821b33ec84",
+              "size": 20325308,
+              "size_mb": 19.38
+            }
+          }
+        },
         "1.0.21": {
           "changelog": "1. Docker 管家重构：代理与镜像加速源改为「只给牛管家用」，与飞牛官方 Docker 设置完全解耦、互不干扰；拉镜像按「代理→加速源(自动选最快)→直连」兜底。\n2. 修复镜像删除误报：镜像没被运行中的容器使用时可直接删除，不再误提示「有容器在用」。\n3. Docker 重启按钮改为开关样式并移到页签表头；加速源自动按实测延迟选最快的源拉镜像。\n4. 性能优化：首页轮询降频、CPU/内存占用下降；日志自动轮转。\n5. 界面优化：切页自动回顶、清理多余元素、菜单整理。\n6. 隐藏尚未开发完成的「远程访问」入口（代码保留，开发完成后开放）。",
           "updated_at": "2026-11-29T00:00:00+08:00",
@@ -59,24 +71,6 @@
               "sha256": "a6a58ebce957e57bec6c38ba8137faeeeae78e57d69286c997e6c603f960c06a",
               "size": 19452157,
               "size_mb": 18.55
-            }
-          }
-        },
-        "1.0.10": {
-          "changelog": "1. 测速按钮的运行态图标改为停止方块，按钮内不再有任何动画（此前的旋转圆弧左右不对称）；\n2. 磁盘信息表头「设备」改为「类型」（SSD / HDD），设备名与序列号移入悬浮提示；\n3. 一键体检的问题模块可直接点击跳转到对应页面（硬盘、系统运行、安全、数据安全、应用）；\n4. 修复「前往」按钮跳到不存在的页面导致主区域白屏，不存在的页面一律回首页；\n5. 测速节点列表未加载完时不再拦截，自动按「自动选择（国内最优）」开始测。",
-          "updated_at": "2026-11-28T00:00:00+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.10-x86_64.fpk",
-              "sha256": "5d7f7ee20130f90eac0135b00c027205cbac6ec5b208ec05f335222a64b0265c",
-              "size": 19725432,
-              "size_mb": 18.81
-            },
-            "arm": {
-              "download_url": "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.10-arm64.fpk",
-              "sha256": "c93a925d801a2af71794d225702858c99dc7ab88e519c6c9628de9a52fb30ec7",
-              "size": 19428469,
-              "size_mb": 18.53
             }
           }
         }
