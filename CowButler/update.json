@@ -10,6 +10,14 @@
       ],
       "size": 20325308,
       "sha256": "ddac92229039df0412adabf0d3350df4e9d93656143430af0681df821b33ec84"
+    },
+    "arm64": {
+      "urls": [
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.24-arm64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.24-arm64.fpk"
+      ],
+      "size": 19946729,
+      "sha256": "2a223901f505b26fbc0bac7849c959e366cd8dae2bce846120f20f47624209db"
     }
   }
 }
