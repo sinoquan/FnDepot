@@ -1,23 +1,23 @@
 {
-  "version": "1.0.24",
+  "version": "1.0.25",
   "published_at": "2026-11-29",
-  "notes": "1.0.24：修复「检查容器更新」单点脆弱——原单源查所有镜像，某仓库403/超时即漏报，改为候选源链逐个failover、全失败直连兜底。1.0.23：镜像加速源新增故障冷却熔断器——连续拉取失败3次自动踢出候选链、冷却后自动重试恢复。1.0.22：Docker守护进程三态控制（启动/重启/停止）+ 检查更新按钮改造 + 自动更新失败可补跑修复。另：联网代理迁移到软件设置页、左下角版本信息精简。",
+  "notes": "1.0.25：修复「检查容器更新」把目标 ID 显示成同一个值的问题——部分镜像加速源对任意仓库都返回 200 + 同一份错误页，导致所有镜像被算出同一个摘要、全部误报可更新（实测会显示成 5557aed0）。现在会校验返回内容必须是真正的镜像清单，不合格的源自动跳过换下一个。同时修正源可用性探测：飞牛自带源这类「要鉴权」的源不会再被误判成已失效；检查更新的并发从 5 提到 8、单镜像超时收紧，20 个容器一般 5 秒查完。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.24-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.24-x86_64.fpk"
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.25-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.25-x86_64.fpk"
       ],
-      "size": 20325308,
-      "sha256": "ddac92229039df0412adabf0d3350df4e9d93656143430af0681df821b33ec84"
+      "size": 20327650,
+      "sha256": "1371fcd83dbfd980118124f63b3ad0b78b595a331162c9f2dd6287d3cb75ab5d"
     },
     "arm64": {
       "urls": [
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.24-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.24-arm64.fpk"
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.25-arm64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.25-arm64.fpk"
       ],
-      "size": 19946729,
-      "sha256": "2a223901f505b26fbc0bac7849c959e366cd8dae2bce846120f20f47624209db"
+      "size": 19947039,
+      "sha256": "caea022efcc0b02df5e5ffddd2ee662532d4a5943f7fb251c73d8a2f370b1dbf"
     }
   }
 }
