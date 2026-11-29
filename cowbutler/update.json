@@ -1,23 +1,15 @@
 {
-  "version": "1.0.12",
-  "published_at": "2026-11-28",
-  "notes": "1. Docker 设置页 HTTP / HTTPS 代理后新增「测试」按钮：点一下显示延迟多少毫秒，失败会说明原因（连接超时、代理被拒绝、目标不像 Docker 仓库等）；\n2. Docker 容器更新检测从每天一次改为每 8 小时一次；\n3. Docker 页右上角刷新改为 15 秒静默刷新，不再需要手动点；「检查更新」做成显眼的小图标按钮，带可更新数量徽标；\n4. 通知中心新增「通知清理」：可勾选严重 / 警告 / 提示 / 未读 / 全部，一键清理所选通知记录；\n5. 修复代理测试把非代理端口误判为通过（改为 CONNECT 隧道 + registry 特征校验）；\n6. 统一「可更新」计数口径：徽标、概览文案与容器列表筛选三处数字一致，并清理已删除容器的残留记录。",
+  "version": "1.0.21",
+  "published_at": "2026-11-29",
+  "notes": "1. Docker 管家重构：代理与镜像加速源改为「只给牛管家用」，与飞牛官方 Docker 设置完全解耦、互不干扰；拉镜像按「代理→加速源(自动选最快)→直连」兜底。\n2. 修复镜像删除误报：镜像没被运行中的容器使用时可直接删除，不再误提示「有容器在用」。\n3. Docker 重启按钮改为开关样式并移到页签表头；加速源自动按实测延迟选最快的源拉镜像。\n4. 性能优化：首页轮询降频、CPU/内存占用下降；日志自动轮转。\n5. 界面优化：切页自动回顶、清理多余元素、菜单整理。\n6. 隐藏尚未开发完成的「远程访问」入口（代码保留，开发完成后开放）。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.12-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.12-x86_64.fpk"
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.21-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.21-x86_64.fpk"
       ],
-      "size": 19749556,
-      "sha256": "63dbde51edd9f7a156157056a1fb979b220ec5bd53fb18001cb0f2f3291a59e5"
-    },
-    "arm64": {
-      "urls": [
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.12-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.12-arm64.fpk"
-      ],
-      "size": 19452157,
-      "sha256": "a6a58ebce957e57bec6c38ba8137faeeeae78e57d69286c997e6c603f960c06a"
+      "size": 20322984,
+      "sha256": "34eebf8b465e99d400cff5fcdb5f7747ef2c872c1899b05c8235b24282a30e04"
     }
   }
 }
