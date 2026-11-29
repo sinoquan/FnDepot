@@ -1,15 +1,15 @@
 {
-  "version": "1.0.21",
+  "version": "1.0.24",
   "published_at": "2026-11-29",
-  "notes": "1. Docker 管家重构：代理与镜像加速源改为「只给牛管家用」，与飞牛官方 Docker 设置完全解耦、互不干扰；拉镜像按「代理→加速源(自动选最快)→直连」兜底。\n2. 修复镜像删除误报：镜像没被运行中的容器使用时可直接删除，不再误提示「有容器在用」。\n3. Docker 重启按钮改为开关样式并移到页签表头；加速源自动按实测延迟选最快的源拉镜像。\n4. 性能优化：首页轮询降频、CPU/内存占用下降；日志自动轮转。\n5. 界面优化：切页自动回顶、清理多余元素、菜单整理。\n6. 隐藏尚未开发完成的「远程访问」入口（代码保留，开发完成后开放）。",
+  "notes": "1.0.24：修复「检查容器更新」单点脆弱——原单源查所有镜像，某仓库403/超时即漏报，改为候选源链逐个failover、全失败直连兜底。1.0.23：镜像加速源新增故障冷却熔断器——连续拉取失败3次自动踢出候选链、冷却后自动重试恢复。1.0.22：Docker守护进程三态控制（启动/重启/停止）+ 检查更新按钮改造 + 自动更新失败可补跑修复。另：联网代理迁移到软件设置页、左下角版本信息精简。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.21-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.21-x86_64.fpk"
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.24-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.24-x86_64.fpk"
       ],
-      "size": 20322984,
-      "sha256": "34eebf8b465e99d400cff5fcdb5f7747ef2c872c1899b05c8235b24282a30e04"
+      "size": 20325308,
+      "sha256": "ddac92229039df0412adabf0d3350df4e9d93656143430af0681df821b33ec84"
     }
   }
 }
