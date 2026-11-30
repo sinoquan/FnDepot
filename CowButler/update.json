@@ -1,23 +1,23 @@
 {
-  "version": "1.0.25",
-  "published_at": "2026-11-29",
-  "notes": "1.0.25：修复「检查容器更新」把目标 ID 显示成同一个值的问题——部分镜像加速源对任意仓库都返回 200 + 同一份错误页，导致所有镜像被算出同一个摘要、全部误报可更新（实测会显示成 5557aed0）。现在会校验返回内容必须是真正的镜像清单，不合格的源自动跳过换下一个。同时修正源可用性探测：飞牛自带源这类「要鉴权」的源不会再被误判成已失效；检查更新的并发从 5 提到 8、单镜像超时收紧，20 个容器一般 5 秒查完。",
+  "version": "1.0.30",
+  "published_at": "2026-11-30",
+  "notes": "1.0.30：① 修正硬盘使用率——RAID/btrfs 多盘存储空间里，每块盘原先按「整池已用 ÷ 单盘容量」算，盘越多越虚高（RAID5 四盘会顶到 100% 全红），现在池内每块盘显示存储空间的真实使用率、已用容量按单盘容量摊分，首页「整体存储」也不再按成员盘重复累加；② 首页温度改为实时——原先硬件接口整份缓存 3 分钟把温度一起冻住，现在 CPU / 主板 5 秒级刷新（硬盘温度仍是 60 秒快照，不会把休眠盘叫醒），温度曲线统一成 CPU 温度；③ 修复容器更新取消——取消后进度条和转圈不再挂着、按钮几秒内恢复可点、取消会真正中断拉取（正在重建容器时会明确提示不能中断），并新增「任务长时间无进度自动判中断」，进程重启留下的僵死任务不再卡住更新；④ 批量「更新全部」新增顶部全局进度条：显示「第 N/M 个 · 正在更新 xxx」、可随时取消，取消后不再继续下一个、已完成的容器不受影响。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.25-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.25-x86_64.fpk"
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.30-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.30-x86_64.fpk"
       ],
-      "size": 20327650,
-      "sha256": "1371fcd83dbfd980118124f63b3ad0b78b595a331162c9f2dd6287d3cb75ab5d"
+      "size": 20411869,
+      "sha256": "7afd4a87c72dd6962eb7a49829c31704009c0aec0d19b50378f4325607dd9b19"
     },
     "arm64": {
       "urls": [
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.25-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.25-arm64.fpk"
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.30-arm64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.30-arm64.fpk"
       ],
-      "size": 19947039,
-      "sha256": "caea022efcc0b02df5e5ffddd2ee662532d4a5943f7fb251c73d8a2f370b1dbf"
+      "size": 20027372,
+      "sha256": "207d134e0bda2f9c9201e373d4316c58d548e774c7e5e764a9624d6cd3589a0d"
     }
   }
 }
