@@ -1,23 +1,15 @@
 {
-  "version": "1.0.30",
-  "published_at": "2026-11-30",
-  "notes": "1.0.30：① 修正硬盘使用率——RAID/btrfs 多盘存储空间里，每块盘原先按「整池已用 ÷ 单盘容量」算，盘越多越虚高（RAID5 四盘会顶到 100% 全红），现在池内每块盘显示存储空间的真实使用率、已用容量按单盘容量摊分，首页「整体存储」也不再按成员盘重复累加；② 首页温度改为实时——原先硬件接口整份缓存 3 分钟把温度一起冻住，现在 CPU / 主板 5 秒级刷新（硬盘温度仍是 60 秒快照，不会把休眠盘叫醒），温度曲线统一成 CPU 温度；③ 修复容器更新取消——取消后进度条和转圈不再挂着、按钮几秒内恢复可点、取消会真正中断拉取（正在重建容器时会明确提示不能中断），并新增「任务长时间无进度自动判中断」，进程重启留下的僵死任务不再卡住更新；④ 批量「更新全部」新增顶部全局进度条：显示「第 N/M 个 · 正在更新 xxx」、可随时取消，取消后不再继续下一个、已完成的容器不受影响。",
+  "version": "1.0.37",
+  "published_at": "2026-12-01",
+  "notes": "1.0.37 更新：\n· 硬件概览网卡 IPv4 / IPv6 分两栏显示\n· Docker host 网络容器显示自己的实时上下行速率与累计流量\n· Docker「添加到飞牛桌面」改为原地弹窗，地址帮填、LOGO 自动抓取，也可选自己的图片\n· 快捷桌面卡片加显示开关与复制链接按钮\n· 网络安全「全部连接」去分页、滚动看全部，每 2 秒刷新\n· 威胁判定排除本机与内网地址、收紧规则、自动清理旧误报记录，自动封禁不再误伤本机/内网\n· 流量拆分删掉「外网占比」列\n· 修复：Docker 页弹窗图标经飞牛网关不显示\n\n自 1.0.30 累计：新增快捷桌面页（桌面图标统一管理 / 换图标 / 自定义入口）；Docker 容器一键添加到飞牛桌面 + 三点菜单；图标抓取重做（PNG 优先，修复 qBittorrent 等只显示首字母）；修复容器磁盘读写恒 0 / CPU 不跳动 / 窄屏流量列隐藏 / 假 1 B/s / 服务进程页手机端不刷新。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.30-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.30-x86_64.fpk"
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.37-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.37-x86_64.fpk"
       ],
-      "size": 20411869,
-      "sha256": "7afd4a87c72dd6962eb7a49829c31704009c0aec0d19b50378f4325607dd9b19"
-    },
-    "arm64": {
-      "urls": [
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.30-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.30-arm64.fpk"
-      ],
-      "size": 20027372,
-      "sha256": "207d134e0bda2f9c9201e373d4316c58d548e774c7e5e764a9624d6cd3589a0d"
+      "size": 20647617,
+      "sha256": "c69fe50156f9a124c022010bf2d2630f197d376c3463c50c1ddbdd9cdd776df2"
     }
   }
 }
