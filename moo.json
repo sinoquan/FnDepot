@@ -11,9 +11,8 @@
   "apps": {
     "cowbutler": {
       "display_name": "牛管家",
-      "version": "1.0.37",
+      "version": "1.0.38",
       "platform": [
-        "arm",
         "x86"
       ],
       "app_type": "fpk",
@@ -30,9 +29,21 @@
       "bug_report_url": "https://github.com/sinoquan/FnDepot/issues",
       "author": "依修",
       "distributor": "依修",
-      "first_release_at": "2026-11-29T00:00:00+08:00",
+      "first_release_at": "2026-11-30T00:00:00+08:00",
       "updated_at": "2026-12-01T00:00:00+08:00",
       "releases": {
+        "1.0.38": {
+          "changelog": "【1.0.38 更新】\n· 远程访问菜单改成「中控台 / 有公网 / 无公网」：有公网 = 1 域名解析 → 2 证书 → 3 反向代理三个页签按步骤走\n· 新增「无公网」内网穿透：FRP（自己的 VPS 跑 frps，一键下载 frpc、填服务端、加 tcp / udp / http 代理）和 Cloudflared（Token 地址固定 / 快速模式免账号），一个胶囊开关 = 现在启动 + 开机自启，独立服务升级不断线、掉线自动重连\n· 「添加域名」弹窗新增「申请证书」开关（默认勾选），加域名顺手把 HTTPS 证书签了，签完直接去配反向代理\n· 中控台新增穿透状态卡；一键体检新增反向代理 / 域名解析 / 证书 / 内网穿透 / 通知渠道 / 快捷桌面图标规则，点「前往」直达对应页面和页签\n· 通知设置收口到「软件设置 → 通知」\n【修复】38080 端口被占用时启动直接退出；FRP 只填服务端不写代理无法保存；手机端反向代理表格 / 中控台搜索框溢出",
+          "updated_at": "2026-12-01T00:00:00+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.38-x86_64.fpk",
+              "sha256": "23259e714745562b039f6c810576bf0a5a88cb19b74d675cc4b8080274c38ade",
+              "size": 20715629,
+              "size_mb": 19.76
+            }
+          }
+        },
         "1.0.37": {
           "changelog": "1.0.37 更新：\n· 硬件概览网卡 IPv4 / IPv6 分两栏显示\n· Docker host 网络容器显示自己的实时上下行速率与累计流量\n· Docker「添加到飞牛桌面」改为原地弹窗，地址帮填、LOGO 自动抓取，也可选自己的图片\n· 快捷桌面卡片加显示开关与复制链接按钮\n· 网络安全「全部连接」去分页、滚动看全部，每 2 秒刷新\n· 威胁判定排除本机与内网地址、收紧规则、自动清理旧误报记录，自动封禁不再误伤本机/内网\n· 流量拆分删掉「外网占比」列\n· 修复：Docker 页弹窗图标经飞牛网关不显示\n\n自 1.0.30 累计：新增快捷桌面页（桌面图标统一管理 / 换图标 / 自定义入口）；Docker 容器一键添加到飞牛桌面 + 三点菜单；图标抓取重做（PNG 优先，修复 qBittorrent 等只显示首字母）；修复容器磁盘读写恒 0 / CPU 不跳动 / 窄屏流量列隐藏 / 假 1 B/s / 服务进程页手机端不刷新。",
           "updated_at": "2026-12-01T00:00:00+08:00",
@@ -66,24 +77,6 @@
               "sha256": "207d134e0bda2f9c9201e373d4316c58d548e774c7e5e764a9624d6cd3589a0d",
               "size": 20027372,
               "size_mb": 19.1
-            }
-          }
-        },
-        "1.0.25": {
-          "changelog": "1.0.25：修复「检查容器更新」把目标 ID 显示成同一个值的问题——部分镜像加速源对任意仓库都返回 200 + 同一份错误页，导致所有镜像被算出同一个摘要、全部误报可更新（实测会显示成 5557aed0）。现在会校验返回内容必须是真正的镜像清单，不合格的源自动跳过换下一个。同时修正源可用性探测：飞牛自带源这类「要鉴权」的源不会再被误判成已失效；检查更新的并发从 5 提到 8、单镜像超时收紧，20 个容器一般 5 秒查完。",
-          "updated_at": "2026-11-29T00:00:00+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.25-x86_64.fpk",
-              "sha256": "1371fcd83dbfd980118124f63b3ad0b78b595a331162c9f2dd6287d3cb75ab5d",
-              "size": 20327650,
-              "size_mb": 19.39
-            },
-            "arm": {
-              "download_url": "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.25-arm64.fpk",
-              "sha256": "caea022efcc0b02df5e5ffddd2ee662532d4a5943f7fb251c73d8a2f370b1dbf",
-              "size": 19947039,
-              "size_mb": 19.02
             }
           }
         }
