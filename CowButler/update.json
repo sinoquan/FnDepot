@@ -6,7 +6,8 @@
     "x86_64": {
       "urls": [
         "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.41-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.41-x86_64.fpk"
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.41-x86_64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.41-x86_64.fpk"
       ],
       "size": 21712427,
       "sha256": "cb1d3e2c92d66f15bc72d7d8915465e64ad3587fcc0ac8586fb517d7622cccbc"
@@ -14,7 +15,8 @@
     "arm64": {
       "urls": [
         "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.41-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.41-arm64.fpk"
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.41-arm64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.41-arm64.fpk"
       ],
       "size": 21297815,
       "sha256": "9d64f341f646f894949e307b328e429b34c5c66fed04cf3e78204d821f9afdac"
