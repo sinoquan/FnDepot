@@ -1,25 +1,16 @@
 {
-  "version": "1.0.45",
-  "published_at": "2026-12-03",
-  "notes": "重做：反向代理「添加规则」弹窗排成四步——规则名称 → 服务商（品牌图标按钮，图标 + 名字 + 域名数）→ 这家下的域名列表（泛域名 / 有证书 / 谁在用一眼看出）→ 点一个域名才出「选择域名」：泛域名是「前缀框 + 固定后缀」，下面列出这个域名下已有的子域名和谁在用；普通域名直接定死；编辑规则时自动高亮它在哪家、哪个域名；列表里没有的照样能直接输。\n更新：证书管理点一行就下拉出详情（管哪些域名 / 有效期 / 签发方 / 服务商账号 / 来源 / 被谁用着 / 续期记录），不再弹窗；操作列只留续期 / 导出 / 删除三个图标。\n更新：域名解析列表的「同步 / 删除」和展开后记录行的「编辑 / 删除」换成图标（同步中图标转圈），操作列窄了一半多，域名和记录值有更多地方。\n修复：域名解析列表「服务商」一列，没起名的账号以前只画图标不画字——DNSHE 免费 / Cloudflare 那几行光一个图标认不出是哪家，现在显示服务商名；展开域名后记录表右边顶出内容框、「编辑 删除」多出去一截的问题也修了，记录表贴齐内容框。\n更新：添加域名向导第 3 步去掉「顺手建好常用子域」那排胶囊（看着乱，要子域去「添加记录」里加）。\n更新：内网穿透「要映射出去的服务」一行，名字 / 类型 / 本地端口 / VPS 端口四个框改成等宽——以前名字框撑到 300 多、别的框只有 84 到 128。\n【含 1.0.44】修复 Cloudflare 整站托管的域名加不了解析（域名本身就是 CF 里的站点时一加就报「先在 Cloudflare 添加这个域名」）；牛管家改 Cloudflare 记录值不再抹掉橙云；记录表类型旁多了橙 / 灰云小图标；「添加域名」的 IPv4 / IPv6 改成复选框自己勾（跟哪个 IP），默认按探到的公网 IP 智能勾。",
+  "version": "1.0.46",
+  "published_at": "2026-12-04",
+  "notes": "新增：AI 助手——首页右上角「问 AI」、体检页「让 AI 解读」、通知中心告警旁「AI 看看」三个入口，右侧抽屉一边看页面一边问（手机全屏）；「有公网」「无公网」页签行也有「问 AI」，带着这一页的数据问。默认关闭，自己填模型服务商的 Key 才会开；它会先看这台机器的体检报告 / 告警前后的事件 / 此刻的 CPU、内存、磁盘再回答，末尾带「去 xx 页看看」「一键修复」按钮。\n新增：AI 助手能操作软件里的功能了——容器（启停 / 重启 / 更新 / 自动更新 / Compose / 镜像）、安全（加固 / 病毒勒索扫描 / 隔离区 / 封禁 IP）、系统（服务 / 应用 / 硬盘 / 工具箱）、远程（证书 / 反代 / 解析 / DDNS / 隧道）、通知，加上原来只读的一共 58 个工具，说「哪些容器有更新」「帮我重启 xx」「扫一下勒索特征」「通知全标已读」它就去办。要动系统的都先弹卡片：绿「可逆」/ 橙「改配置」（先列「将改动」）/ 红「不可逆 · 看清再点」，取消就什么都不动，2 分钟不点自动过期；「一键修复」卡片每项可勾选；「只解读」级别连写工具都不挂给模型。\n新增：AI 设置预置 DeepSeek / 通义千问 / Kimi / 智谱 GLM（glm-4-flash 免费）/ Ollama，也支持任何 OpenAI 兼容地址；模型名不用手敲，点「获取模型」拉列表点一下选中；「测试连通」真发一句话看延迟。发出去的内容默认打码（公网 IP / 域名换占位符，密码 / Token / 序列号 / 用户目录一律不发），每日 50 次可调；Key 只存这台 NAS，接口只回尾 4 位。每日简报可勾「AI 简报」；「异常速报」推高危 / 警告告警时附一段「怎么回事、先做什么」（一天最多 10 条）。\n重做：软件设置页排成「通用 / 通知 / AI 助手 / 网络」四个页签一次只看一类，全部改成自动保存——改了就生效，页头「保存设置」、AI 卡「保存 AI 设置」、代理卡「保存代理」三个键都删了，保存失败原因和「重试」在右上角；数字框失焦才存；AI 卡拆成「连接 / 能做什么 / 联动通知」三小节。\n更新：「告警发不出去」那条提示挪进「通知」页签最上面（它说的是渠道没配好，就在改渠道的地方看），其它三个页签不再显示。\n更新：全站页签统一成下划线式带小图标（软件设置、访问总览 / 公网直连 / 内网穿透三页）；远程访问三个菜单改名：中控台 → 访问总览、有公网 → 公网直连、无公网 → 内网穿透；左侧菜单 18 个图标统一成细线描边风格。\n更新：全站页面第一行统一齐平（内容区第一行 / 左侧菜单第一项 / AI 助手标题在同一条线上）；首页右上角「监控大屏」「问 AI」靠右挨着，不再挤到正中；AI 聊天输入框撑满底栏。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.45-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.45-x86_64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.45-x86_64.fpk"
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.46-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.46-x86_64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.46-x86_64.fpk"
       ],
-      "size": 22262022,
-      "sha256": "137a626cde800ed875e2a241fa04197bbd3e49c0942a1954cc7ba918b80ef2b2"
-    },
-    "arm64": {
-      "urls": [
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.45-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.45-arm64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.45-arm64.fpk"
-      ],
-      "size": 21845177,
-      "sha256": "29082d5c1695e62fe9ad2e7d8e5f8b8d3177117e0edc8408c35b829fd10af822"
+      "size": 22565317,
+      "sha256": "2b05584ecc2e5cb314057166e97fa326caed4691fd2d8b0e61161d4a9e899d42"
     }
   }
 }
