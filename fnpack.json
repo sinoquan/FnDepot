@@ -11,7 +11,8 @@
       "display_name": "牛管家",
       "desc": "牛管家（CowButler）是专为飞牛 fnOS 打造的系统管家：一键体检、垃圾与残留清理、硬盘 SMART 与存储空间、安全巡检、流量统计、Docker 与应用治理。打开即用，不登录、不采集，数据全部留在本机。",
       "platform": [
-        "x86"
+        "x86",
+        "arm"
       ],
       "categories": [
         "系统工具"
@@ -343,12 +344,17 @@
         },
         "1.0.47": {
           "changelog": "修复：手机端首页标题区的「监控大屏」「问 AI」两个按钮掉到主机名下面单独占一行，现在跟主机名同一行靠右，标题区矮回一行；主机名过长时用省略号截断，不再把按钮挤到第二行。",
-          "updated_at": "2026-12-04T00:49:50+0800",
+          "updated_at": "2026-12-04T00:50:53+0800",
           "packages": {
             "x86": {
               "download_url": "cowbutler/fpk/cowbutler-1.0.47-x86_64.fpk",
               "sha256": "1039b47961d3fcbc162b6087c61cdf983a76f0f4e064c367f9e810fda7da071b",
               "size": 22565936
+            },
+            "arm": {
+              "download_url": "cowbutler/fpk/cowbutler-1.0.47-arm64.fpk",
+              "sha256": "79fa64c81c70e2d3dcec92b7f65d96ccb20f8db2005c06b2c2779090d8282993",
+              "size": 22132807
             }
           }
         }
