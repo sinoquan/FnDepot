@@ -11,7 +11,8 @@
       "display_name": "牛管家",
       "desc": "牛管家（CowButler）是专为飞牛 fnOS 打造的系统管家：一键体检、垃圾与残留清理、硬盘 SMART 与存储空间、安全巡检、流量统计、Docker 与应用治理。打开即用，不登录、不采集，数据全部留在本机。",
       "platform": [
-        "x86"
+        "x86",
+        "arm"
       ],
       "categories": [
         "系统工具"
@@ -295,12 +296,17 @@
         },
         "1.0.44": {
           "changelog": "修复：Cloudflare 整站托管的域名加不了解析——域名本身就是 Cloudflare 里的站点时（kdns.fr 这类免费二级域名整站托管、或 example.com 这种两段域名），以前牛管家找站点时从不把域名本身当候选，一加就报「先在 Cloudflare 添加这个域名」、条目建不起来，域名自然解析不到；现在和 DNSPod / 华为 / DNSHE 一样拿账号里的站点列表做匹配，域名本身也能命中，刚在 Cloudflare 新加的站点也不用等一小时缓存。\n修复：Cloudflare 橙云被抹——牛管家改 Cloudflare 记录值（DDNS 同步、手动编辑）以前会把你在 Cloudflare 面板点的橙云重置成灰云、隧道用的 CNAME 也会被抹掉导致隧道断；现在改值时原样保留橙云，新建记录默认灰云（DDNS 要的是家里真实 IP）。\n新增：域名解析记录表的类型旁多了橙 / 灰云小图标——橙 = 走服务商代理、外面看不到家里 IP；灰 = 只做解析。一眼看出哪条走了代理（Cloudflare / DNSHE 免费域名的 A / AAAA / CNAME 记录才有）。\n更新：添加域名的「选项」最前面多了一行「跟哪个 IP」：IPv4 / IPv6 各一个复选框，勾哪个建哪条记录、都勾就两条，至少勾一个——以前写死只建 IPv4、IPv6 藏在「高级功能」里，只有 IPv6 没有公网 IPv4 的宽带加了也白加；默认值按这台 NAS 探到的公网 IP 智能勾（没探到 IPv4 就默认只勾 IPv6），勾了没探到的那个会橙字提醒，一个不勾点保存会被拦。",
-          "updated_at": "2026-12-03T11:44:01+0800",
+          "updated_at": "2026-12-03T11:46:22+0800",
           "packages": {
             "x86": {
               "download_url": "cowbutler/fpk/cowbutler-1.0.44-x86_64.fpk",
               "sha256": "db1384da8cbde065a3e7736c3ab9c3d1bc90c2b2688b4c121171690b3870556c",
               "size": 22258971
+            },
+            "arm": {
+              "download_url": "cowbutler/fpk/cowbutler-1.0.44-arm64.fpk",
+              "sha256": "d8f3711e5030f678012f361da66fbd180c1de44a1ea3ac72768dbf5ea0e22e0b",
+              "size": 21839252
             }
           }
         }
