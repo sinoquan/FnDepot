@@ -1,25 +1,16 @@
 {
-  "version": "1.0.47",
+  "version": "1.0.48",
   "published_at": "2026-12-04",
-  "notes": "修复：手机端首页标题区的「监控大屏」「问 AI」两个按钮掉到主机名下面单独占一行，现在跟主机名同一行靠右，标题区矮回一行；主机名过长时用省略号截断，不再把按钮挤到第二行。",
+  "notes": "新增：首页健康度模块多了「今日三件事」——健康环右边、结论句下面三行：「变了什么」来自每天的状态快照（存储比昨天多了多少、哪块盘温度比昨天高、对外端口有没有新增、健康分是不是连着几天在掉），「有人敲门吗」写近 24 小时封禁了几次外来访问（没有就写对外开着几个端口），「该做什么」先列最要紧的待办（硬盘判废 / 温度偏高 / 存储空间快满 / 威胁待处理），原来的待办列表并进这一行；每行点一下直达对应页面。右边的网络 / Docker / 存储 / 能耗四格缩小一档让出位置。勾了「AI 简报」的话三行下面还会多一行模型写的解读。\n更新：反向代理手动新建规则时 WebSocket 默认打开（以前默认关，反代飞牛自己时网页会提示「连接已断开」），高级功能里写明了「飞牛桌面、终端、在线编辑器需要」；规则列表会标「今天拦了 N 次 WebSocket · 去开」，一点直达编辑。\n更新：公网回连检查加拨 IPv6，纯 IPv6 网络不再误报「路由器没映射端口」；域名只解析到 IPv6 的规则提示「访问设备要有 IPv6，开代理的要直连」。\n修复：夜里关机错过 00:05 就整天没有快照、第二天「跟昨天比」空掉——现在开机一小时后自动补一份；「近 24 小时拦截 N 次」以前是从通知记录里按标题猜的（只留 200 条、一刷就没，还把解封也算成拦截）——改成每封禁一个来源记一次、解封不扣，单独存 72 小时。\n更新：安全页的「自启动 / 密钥配置有变化」以前只在打开安全页那一刻闪一下、新加的 cron 文件和新用户的 authorized_keys 也不报——现在每天自动对一次，有变化先写进通知中心并写明是哪一处、新增还是多了几行，再更新基线。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.47-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.47-x86_64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.47-x86_64.fpk"
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.48-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.48-x86_64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.48-x86_64.fpk"
       ],
-      "size": 22565936,
-      "sha256": "1039b47961d3fcbc162b6087c61cdf983a76f0f4e064c367f9e810fda7da071b"
-    },
-    "arm64": {
-      "urls": [
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.47-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.47-arm64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.47-arm64.fpk"
-      ],
-      "size": 22132807,
-      "sha256": "79fa64c81c70e2d3dcec92b7f65d96ccb20f8db2005c06b2c2779090d8282993"
+      "size": 22582647,
+      "sha256": "1351fec6f0788ad4680e747fbbe50e4bb9494f612148da1297f92ae423141022"
     }
   }
 }
