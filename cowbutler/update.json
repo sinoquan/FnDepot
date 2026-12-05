@@ -1,25 +1,35 @@
 {
-  "version": "1.0.49",
-  "published_at": "2026-12-04",
-  "notes": "更新：全站图标统一成一套细线描风格——左侧菜单、各页页签、卡片标题、弹窗标题、按钮上的图标按同一套重画（Lucide，ISC 许可），同一个「搜索 / 加号 / 垃圾桶」不再每个页面各画一遍，Docker / 文件管理 / 快捷桌面 / AI 助手自己画的小图标也并入；补了以前没图标的弹窗标题（扫描范围 / 扫描计划 / 封禁列表 / 网络配置 / 电价设置 / 进程详情 / 添加域名 / 申请证书 / 导入证书 / 添加规则 / 一键开通）和主按钮（添加时段、开始 / 重新检测、扫描计划、一键更新所有、添加渠道、添加域名 / 记录、申请证书、添加规则、重新检查、生成验收报告、检查容器更新、应用商店设置），危险确认框的标题图标跟删除按钮一起标红。\n更新：访问总览重排——入口区与流量区各两栏同一栅格，趋势图拉高到 230 并补图下小结（总量 / 高峰 / 平均）和状态码分布条，横轴刻度按真实比例定位，卡头两行，窄栏榜单收 4 列；公网入口探测修复：不再跳过 fnOS 的 -ovs 网口，NAT 后按内核源地址 / 公网 IPv6 同 /64 判主用，带公网 IP 探测结果与本月出流量，提示按 IPv4 / IPv6 各自处境分开说。\n修复：硬件信息「概览 / 系统功能」等页签贴着面板左边线——硬件 / 硬盘 / Docker 手机 / 远程三页的页签统一离边 27px、正文 15px。\n修复：Cloudflare 等走 DNS 验证的域名「TXT 记录一直查不到、签不出证书」——等验证记录生效时改成 IPv4 优先（家宽到境外权威 NS 的 IPv6 53 端口常被黑洞，以前干等 3 分钟超时），UDP 没给准话就补 TCP 再查（运营商透明劫持 UDP 53 后常拿旧答案糊弄），直连都连不上时改走公共 DoH（443 端口，劫持不到）兜底；超时报错分清「本机连不上权威 NS（运营商劫持 / 过滤 DNS 出口，可换手机热点试）」和「服务商同步慢（过 10 分钟重试验证）」，不再误导成「NS 不在服务商」；证书展开区那条「NS 不在已配的服务商」引导只在期望和实际 NS 真对不上时才显示。",
+  "version": "1.0.50",
+  "published_at": "2026-12-06",
+  "notes": "更新：Docker 加速源整批换血——以前默认 6 个里 4 个早就死了（IMGDB 不通、hub4 回 500、hubfast 域名不通），每次拉镜像先在死源上白等一轮；现在默认换成实测能用的 4 个（1ms.run / Rat.dev / DockerProxy / DaoCloud），死源自动关掉并写明原因；拉镜像时记下每个源的真实速度、能用的排最前，很久没进度或速度太低自动换下一个源，全部失败才直连；启动 5 分钟后自动实测一轮、之后每天一轮。Docker 设置页新增「飞牛 Docker 自己的加速器」：看清 daemon.json 里现在是什么顺序，一键把牛管家的加速源同步过去（先预览、确认后只改 registry-mirrors 并重启 Docker，在跑的容器不中断；飞牛自己会补回来的死源只排到最后、不硬删）。\n更新：牛管家自更新改成多个下载源并发竞速、谁先回来用谁（实测 2 秒内出结果，以前几个源串行挨个等、最坏要几十秒）；下载中速度太低自动换下一个源。\n更新：安全页新增「变化时间线」——每天 04:10 给系统拍一张清单（端口 / 容器 / 反代规则 / 隧道 / 账号 / 公钥 / 定时任务 / 自启服务等），天对天比对；多开的门、新建的账号、多出的公钥进通知中心，提示级的只记在时间线里；先标「3 分钟后复核」，复核还在才算数，一闪而过的备份容器、临时端口不会再冒出来；每条要确认的变化带「是我动的 / 去看看」，首页简报多一节。\n更新：访问总览重做成「先看状态、再看动静」——顶部一行说清整体怎么样，下面五张门卡（公网直连 / 域名·DDNS / 反向代理 / 内网穿透 / 证书），点卡片直达对应页面，再往下才是今天的请求趋势、谁连得最多、规则和证书表；手机上门卡排两列；公网 IPv6 按压缩写法原样显示；反向代理总开关关着时不再写「运行中 / 都开着」。\n更新：网络安全「活跃服务」补上「这扇门开给谁」——对外监听 / 仅局域网 / 仅本机，容器映射的端口直接显示容器名，高危端口打标，有公网来源正连着的写「公网来访」；页签顶部一条结论带直达按钮，右侧「只看对外的」开关；首页网络安全栏同步打标。\n更新：Docker 页新增「新增容器」（镜像框点一下列出本地已有的镜像、输关键字按镜像名或容器名找；本地没有的先走加速源拉、可取消；提交前先查端口有没有被占，同名容器自动加 -2）；「检查容器更新」只在容器页签显示，容器可以「忽略这次更新」（按镜像版本认）；编排页和飞牛自带的 Docker 打通（飞牛登记过没构建的、目录里有编排文件但没登记的、目录没了的都列出来），新增「新增项目」：填项目名、贴上 docker-compose.yml，校验通过即启动。\n更新：硬盘测速页重做成一屏（一行控制条 + 大数字 + 四格明细 + 曲线 + 一句结论），测速记录按盘归并（设备名重启会变，按序列号对回去），表头和数字对齐；「存储空间」页重做：每个存储空间一张卡，组盘方式下面补一句白话，ZFS 挂载点按真实路径显示，内存缓存改成看命中率。\n更新：服务图标全站一套规则——本地图标库 → 飞牛官方图标 → 抓网页图标 → 按类别的线图标 → 首字母头像，任何一行都有图；首页版式定稿（「吃资源的程序 / Docker / 网络安全」并排一行，「最近发生了什么 / 存储空间」同一行，「远程访问」只留一句信号）；功耗估算按平台分开（ARM / 低功耗 x86 / 桌面级）；域名解析页新增「基础知识」。\n修复：安全页「变化时间线」一打开整页空白、底部红条报「页面脚本出错」（没有变化的那天后端回了 null）；ARM 和低功耗机器功耗被高估好几倍；内网穿透 FRP「要映射出去的服务」名字框在窄屏下被挤变形；本机连局域网代理（Clash）的临时端口被当成一个叫 python 的服务列在活跃服务里；穿透「起不来」的待办被写成「已停止」。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.49-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.49-x86_64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.49-x86_64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.50-x86_64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.50-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.50-x86_64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.50-x86_64.fpk"
       ],
-      "size": 22600153,
-      "sha256": "3f0195fb4b9a4bf3909d6d0f0cfdd60e39a5aace784bd509f57d07169b298949"
-    },
-    "arm64": {
-      "urls": [
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.49-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.49-arm64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.49-arm64.fpk"
-      ],
-      "size": 22161811,
-      "sha256": "7cab6d196fd3eef68f829e5f697bd604a52e4a78a16977ebe944b9c79a6c4f70"
+      "size": 22821348,
+      "sha256": "d51163d2b321c65421dfe3630134885696c1185eb0e640e0e910e17613e203d5"
     }
-  }
+  },
+  "docker_mirrors": [
+    {
+      "name": "毫秒镜像 1ms.run",
+      "url": "https://docker.1ms.run"
+    },
+    {
+      "name": "Rat.dev",
+      "url": "https://hub.rat.dev"
+    },
+    {
+      "name": "DockerProxy",
+      "url": "https://dockerproxy.cool"
+    },
+    {
+      "name": "DaoCloud 镜像站",
+      "url": "https://docker.m.daocloud.io"
+    }
+  ]
 }
