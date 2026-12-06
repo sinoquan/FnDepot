@@ -13,6 +13,7 @@
       "display_name": "牛管家",
       "version": "1.0.52",
       "platform": [
+        "arm",
         "x86"
       ],
       "app_type": "fpk",
@@ -41,6 +42,12 @@
               "sha256": "753c27442591d7182e4ea71d2bca6e212dff9091ff96420d84cefa1c013cd569",
               "size": 22855549,
               "size_mb": 21.8
+            },
+            "arm": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.52-arm64.fpk",
+              "sha256": "a4c1d5bca7ef131d1be82400c6535f7959cdbf47af99b088c34424552d373caf",
+              "size": 22403370,
+              "size_mb": 21.37
             }
           }
         },
