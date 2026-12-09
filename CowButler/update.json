@@ -12,6 +12,16 @@
       ],
       "size": 23252897,
       "sha256": "668d3c1bd5bffc3b2915faa592c6e0a2bd10dafebf1c6ef466afbf3eccd3cdc5"
+    },
+    "arm64": {
+      "urls": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.60-arm64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.60-arm64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.60-arm64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.60-arm64.fpk"
+      ],
+      "size": 22845406,
+      "sha256": "8c1e83185f435daaa85d0f2ef39b3c943542ae92e33fae66fad30612e9e7b8cd"
     }
   },
   "docker_mirrors": [
