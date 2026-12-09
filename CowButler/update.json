@@ -1,27 +1,17 @@
 {
-  "version": "1.0.56",
+  "version": "1.0.57",
   "published_at": "2026-12-09",
-  "notes": "牛管家 CowButler 1.0.56（飞牛 fnOS）\n\n这一版是修复版，共三处：域名解析支持中文域名、端口被占用时启用有明确提示、内网穿透页的说明弹层显示完整。可直接从 1.0.55 升级。\n\n【修复】域名解析支持中文域名\n· 「添加域名」、解析记录里的主机记录、申请证书、反向代理的外网域名，现在都能直接填中文域名（比如 中文.com、博客.example.com）\n· 保存时自动转成域名服务商和证书机构认可的标准写法（xn-- 开头），输入框里会显示转换后的名字；英文域名的用法不变\n\n【修复】端口被占用时启用没有提示\n· 38080 端口被别的程序占用时，以前点「启用」只报一个笼统的错误；现在系统会在启动前拦住，并说明是哪个程序占用了端口、该怎么处理\n\n【修复】内网穿透页的说明弹层\n· 还没安装 WebTunnel / FRP / Cloudflared 时，点标题旁的「?」，弹出的说明只露出几行、下半截被裁掉；现在完整显示\n\n【其他】\n· 安装包带开发者签名\n\n安装包：x86_64 机器装 cowbutler-1.0.56-x86_64.fpk，ARM 机器装 cowbutler-1.0.56-arm64.fpk。应用中心 → 手动安装，或直接在牛管家「关于」页检查更新。",
+  "notes": "牛管家 CowButler 1.0.57（飞牛 fnOS）\n\n这一版是修复版：修好中文域名在阿里云的添加流程，以及手机上的几处显示错乱。可直接从 1.0.56 升级。\n\n【修复】中文域名在阿里云添加失败\n· 1.0.56 放开了中文域名的输入，但到了阿里云这一步仍会提示「域名已存在」或「域名格式无效」，添加不进去。现在可以正常添加、自动更新解析记录、申请证书\n· 已用阿里云上的真实中文域名完整验证：添加成功，解析记录指向当前公网 IP，证书签发成功\n· 腾讯云、华为云、DNSHE 做了同样的统一处理，但还没有用真实账号验证过中文域名\n· 中文域名在列表里显示为 xn-- 开头的编码写法（域名服务商和证书机构使用的标准形式），功能不受影响\n\n【修复】手机上的显示错乱\n· 反向代理页：页头标题被挤成一字一行，搜索框压在标题上；现在标题一行、搜索框和「添加规则」一行\n· 访问总览的规则表：列宽被平均分，「外网地址」里的规则名被截掉；现在恢复正常\n· 切换页签后，选中的页签会自动滚到看得见的位置（原来「反向代理」页签会被右侧按钮挡住一半）\n\n安装包：x86_64 机器装 cowbutler-1.0.57-x86_64.fpk，ARM 机器装 cowbutler-1.0.57-arm64.fpk。应用中心 → 手动安装，或直接在牛管家「关于」页检查更新。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.56-x86_64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.56-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.56-x86_64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.56-x86_64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.57-x86_64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.57-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.57-x86_64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.57-x86_64.fpk"
       ],
-      "size": 23175811,
-      "sha256": "db622ac7036c67750400ca0c68049b778e104a635f5e976a06dc56e34b1c472c"
-    },
-    "arm64": {
-      "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.56-arm64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.56-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.56-arm64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.56-arm64.fpk"
-      ],
-      "size": 22766861,
-      "sha256": "94ede2078db65e9dd2664e7a94d8e57dcc1da850ccf52b70a6245393ae4069ae"
+      "size": 23178121,
+      "sha256": "cc5dcdeb3a4b01a270d230e0ed07694388147c4068b3baac29abf0a46906116b"
     }
   },
   "docker_mirrors": [
