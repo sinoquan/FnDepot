@@ -1,27 +1,17 @@
 {
-  "version": "1.0.55",
-  "published_at": "2026-12-07",
-  "notes": "牛管家 CowButler 1.0.55（飞牛 fnOS）\n\n这一版新增两块东西：「空间分析」页（顶替一直没放出的文件管理）和内网穿透里的「WebTunnel」页签，并修好了 1.0.52 / 1.0.53 上监控大屏在电脑浏览器上竖着堆的问题。1.0.54 没有单独发布，它的内容都在这一版里。可直接从 1.0.53 升级。\n\n【修复】监控大屏在电脑上竖着堆\n· 1.0.52、1.0.53 的大屏样式表多了一个右花括号，电脑浏览器上每块占满一行、整屏往下堆；现在恢复多列排布\n\n【新增】空间分析（菜单在「系统清理」之后）\n· 谁占地方：按目录一层层往下点，每一层列出最大的几个子目录和大文件；文件按类型带图标（压缩包 / 图片 / 视频 / 音频 / 文档 / 表格 / 演示 / PDF / 代码 / 脚本 / 日志 / 数据库 / 安装包 / 镜像 / CAD / 种子 / 文本 17 类），点类型一行展开这一类最大的文件\n· 能删的：大文件、已解压的压缩包、空文件、空目录按风险分级列成候选，勾了再删\n· 重复文件：按内容识别（先按大小分桶、再比文件头、最后比整个文件），硬链接不算双份；每组默认保留路径最浅的一份；整组都在同一个目录的多半是程序生成的（浏览器语言包、数据库日志），标出来、默认不勾；飞牛 Docker 数据目录和 @ 开头的系统目录只算体积、不进任何候选；比对最多 3 分钟，没比完会标明\n· 回收站：各存储空间的回收站一键清空 / 还原\n· 增长：每个存储空间最近几周长了多少；可开每周一凌晨自动分析（默认关）\n· AI 多一个只读的「空间分析」工具：AI 只出方案，删除必须你自己点\n· 分析结果过期的，页签下面出一条黄底提示（几天前的 / 重新分析）\n· 「已用」空间改成和飞牛 / df 一个口径：以前把系统保留块算了进去，同一个空间会比飞牛显示的大几 GB；首页 / 体检 / 硬盘 / 告警 11 处一起对齐\n· 硬盘页 8 个页签并成 4 个（硬盘 / 存储空间 / 快照 / 磁盘工具），「空间构成」挪进空间分析\n\n【新增】内网穿透「WebTunnel」页签\n· WebTunnel 是第三方服务（pgrm.top，有免费版），牛管家负责把它装好、开机自启；通过牛管家的入口注册会带上邀请码 MGXnAa\n· 一键安装，面板端口默认 9655，只有被别的程序占了才出来让你换\n· 牛管家只读取、不替你改：隧道（状态 / 类型 / 公网地址 / 转到哪 / 线路）、账号与套餐（本月流量 / 带宽 / 到期时间 / 各项额度）都接进页签；访问总览门卡、待办、体检、AI 一并识别\n· 登录在它自己的面板里完成，牛管家不保存你的 WebTunnel 账号密码\n\n【修复】其它\n· 地址栏手滑多打一个斜杠（http://NAS:38080//）时整页没有数据\n· 空间分析「移到回收站 / 清空回收站 / 还原」三个按钮一直点不了\n\n安装包：x86_64 机器装 cowbutler-1.0.55-x86_64.fpk，ARM 机器装 cowbutler-1.0.55-arm64.fpk。应用中心 → 手动安装，或直接在牛管家「关于」页检查更新。1.0.53 可直接升级。",
+  "version": "1.0.56",
+  "published_at": "2026-12-09",
+  "notes": "牛管家 CowButler 1.0.56（飞牛 fnOS）\n\n这一版是修复版，共三处：域名解析支持中文域名、端口被占用时启用有明确提示、内网穿透页的说明弹层显示完整。可直接从 1.0.55 升级。\n\n【修复】域名解析支持中文域名\n· 「添加域名」、解析记录里的主机记录、申请证书、反向代理的外网域名，现在都能直接填中文域名（比如 中文.com、博客.example.com）\n· 保存时自动转成域名服务商和证书机构认可的标准写法（xn-- 开头），输入框里会显示转换后的名字；英文域名的用法不变\n\n【修复】端口被占用时启用没有提示\n· 38080 端口被别的程序占用时，以前点「启用」只报一个笼统的错误；现在系统会在启动前拦住，并说明是哪个程序占用了端口、该怎么处理\n\n【修复】内网穿透页的说明弹层\n· 还没安装 WebTunnel / FRP / Cloudflared 时，点标题旁的「?」，弹出的说明只露出几行、下半截被裁掉；现在完整显示\n\n【其他】\n· 安装包带开发者签名\n\n安装包：x86_64 机器装 cowbutler-1.0.56-x86_64.fpk，ARM 机器装 cowbutler-1.0.56-arm64.fpk。应用中心 → 手动安装，或直接在牛管家「关于」页检查更新。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.55-x86_64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.55-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.55-x86_64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.55-x86_64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.56-x86_64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.56-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.56-x86_64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.56-x86_64.fpk"
       ],
-      "size": 23013119,
-      "sha256": "ebda82487bce0dcef768cee25c35ee8a83fd7ee0515fab9a0173fcea018ab3c1"
-    },
-    "arm64": {
-      "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.55-arm64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.55-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.55-arm64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.55-arm64.fpk"
-      ],
-      "size": 22551324,
-      "sha256": "8016b72905a25b5a0d69d5b5b92fa68e6471f3225626cb4e9ecb6bfd728b780e"
+      "size": 23175811,
+      "sha256": "db622ac7036c67750400ca0c68049b778e104a635f5e976a06dc56e34b1c472c"
     }
   },
   "docker_mirrors": [
