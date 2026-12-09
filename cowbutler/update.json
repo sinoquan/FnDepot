@@ -1,27 +1,17 @@
 {
-  "version": "1.0.59",
+  "version": "1.0.60",
   "published_at": "2026-12-10",
-  "notes": "牛管家 CowButler 1.0.59（飞牛 fnOS）\n\n这一版把「流量消耗器」做扎实了，顺手修了一个用户反馈的老问题：监控大屏打不开（404）。可直接从 1.0.58 升级。\n\n【新增】流量消耗器重做：换节点池 + 智能分类按百分比混跑\n· 节点池换成公开的流量消耗节点清单（移动云盘、腾讯、B 站、百度、爱奇艺、阿里、三大运营商官方、咪咕、各家应用商店安装包等国内 CDN），在测试 NAS 上逐个实测过，只留跑得动、速率达标的\n· 智能分类就四类：大文件 / 视频 / 图片 / 网页静态资源（js、css、字体）。全智能 = 大文件 50% + 视频 20% + 图片 20% + 网页静态 10%，按「实测速率 × 分类权重」分流，不是所有线程挤一个节点\n· 支持自己填定向流量地址（自定义节点），默认强制直连：挂着本地代理（Clash / 加速器）时走代理的话，量的是代理那条线路、不算你的宽带流量，所以默认不走\n\n【修复】监控大屏打开是 404\n· 原因：大屏的静态资源在打包时没被带进安装包，所以用户访问 /bigscreen 必然 404\n· 已修：打包前会把大屏资源（页面 + 脚本 + 样式 + 数据）一起打进去并校验引用完整，1.0.58 的包复现确认确实缺失、1.0.59 已包含\n\n【修复】消耗器的速率显示不准\n· 以前统计的是「解压后」的字节，小文件类节点会被算成好几倍，界面数字虚高。现在按线上真实字节计（强制未压缩传输），界面数字和你路由器上看到的对得上\n· 单位统一：环里主显 MB/s（和你路由器同单位），下面一行给 Mbps（×8）\n· 速率改成每秒实时值（原来 3 秒平均，看着像卡住不动）；没在跑 / 节点全冷却时页面会说明原因\n· 失败不再当断网：单个节点连不上只罚它自己，跨多个节点都连不上才判定网络不通（以前一个节点不通就能把整个任务停掉）\n· 猛档自动限速改成按实测总流量算（原来拿最快节点的速率当带宽，收不住）\n\n【改进】消耗器的统计与记录\n· 记录表新增：每个节点这次拉了多少、最近一次失败原因、冷却剩余秒数\n· 日报里多了流量消耗器这一行：昨天跑了多少、用的什么方案、大文件 / 视频 / 图片各占多少\n\n安装包：x86_64 机器装 cowbutler-1.0.59-x86_64.fpk，ARM 机器装 cowbutler-1.0.59-arm64.fpk。应用中心 → 手动安装，或在牛管家「软件设置 → 检查更新」升级。",
+  "notes": "牛管家 CowButler 1.0.60（飞牛 fnOS）\n\n这是一个紧急修复版，只修一件事：监控大屏显示「离线 · 演示数据」。可直接从 1.0.59 升级。\n\n【修复】监控大屏打开是「离线 · 演示数据」\n· 原因：大屏页面向后端要数据的地址写死成了 /api/xxx。如果你是通过飞牛的网页入口（地址里带 /app/cowbutler/）打开大屏，这些请求会打到飞牛站点根目录，被网关重定向到登录页 —— 11 个数据源全部失败，页面就判定「离线」，只能显示演示数据。直接用 IP:端口访问的人不受影响，所以之前没暴露。\n· 已修：请求地址改成跟着页面所在位置走，网关入口、直连、反向代理三种方式都能正常取到实时数据。\n· 顺带修：大屏的页面文件之前没有纳入版本管理和打包流程，1.0.58 的安装包里干脆没有大屏文件（打开是 404）。现在它是发布流程的一部分，每次打包都会带上并校验。\n\n安装包：x86_64 机器装 cowbutler-1.0.60-x86_64.fpk，ARM 机器装 cowbutler-1.0.60-arm64.fpk。应用中心 → 手动安装，或在牛管家「软件设置 → 检查更新」升级。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.59-x86_64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.59-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.59-x86_64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.59-x86_64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.60-x86_64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.60-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.60-x86_64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.60-x86_64.fpk"
       ],
-      "size": 23251959,
-      "sha256": "4f3cc290aff33ba7e987ef2316a9780d0d2f457912970c64ed6cc3383f83fda1"
-    },
-    "arm64": {
-      "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.59-arm64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.59-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.59-arm64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.59-arm64.fpk"
-      ],
-      "size": 22845021,
-      "sha256": "9b296b48db0fe0ed6bed116b75b9b02fdcc021bed056aee032e67782320e5342"
+      "size": 23252897,
+      "sha256": "668d3c1bd5bffc3b2915faa592c6e0a2bd10dafebf1c6ef466afbf3eccd3cdc5"
     }
   },
   "docker_mirrors": [
