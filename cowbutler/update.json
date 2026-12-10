@@ -1,27 +1,17 @@
 {
-  "version": "1.0.60",
+  "version": "1.0.61",
   "published_at": "2026-12-10",
-  "notes": "牛管家 CowButler 1.0.60（飞牛 fnOS）\n\n这是一个紧急修复版，只修一件事：监控大屏显示「离线 · 演示数据」。可直接从 1.0.59 升级。\n\n【修复】监控大屏打开是「离线 · 演示数据」\n· 原因：大屏页面向后端要数据的地址写死成了 /api/xxx。如果你是通过飞牛的网页入口（地址里带 /app/cowbutler/）打开大屏，这些请求会打到飞牛站点根目录，被网关重定向到登录页 —— 11 个数据源全部失败，页面就判定「离线」，只能显示演示数据。直接用 IP:端口访问的人不受影响，所以之前没暴露。\n· 已修：请求地址改成跟着页面所在位置走，网关入口、直连、反向代理三种方式都能正常取到实时数据。\n· 顺带修：大屏的页面文件之前没有纳入版本管理和打包流程，1.0.58 的安装包里干脆没有大屏文件（打开是 404）。现在它是发布流程的一部分，每次打包都会带上并校验。\n\n安装包：x86_64 机器装 cowbutler-1.0.60-x86_64.fpk，ARM 机器装 cowbutler-1.0.60-arm64.fpk。应用中心 → 手动安装，或在牛管家「软件设置 → 检查更新」升级。",
+  "notes": "牛管家 CowButler 1.0.61（飞牛 fnOS）\n\n这一版把「空间分析」整页重做，并根治了监控大屏反复离线的问题。可直接从 1.0.60 升级。\n\n【修复】监控大屏反复显示「离线 · 演示数据」\n· 前两次只修了一半。真正原因是两个地方都在给接口地址补飞牛网关前缀，叠成了 `/app/cowbutler/app/cowbutler/api/...`，后端认不出来就把请求当首页返回，大屏取不到任何数据，只能判离线。\n· 现在只保留一处补前缀的逻辑，并加了检查：以后谁再把旧的补前缀代码加回来，打包会直接报错。\n· 用飞牛网页里的入口打开大屏也能正常显示实时数据了（这一版之前只有直接用 IP:端口 才能看到）。\n\n【重做】空间分析页：从八张卡、九层信息，改成一屏能看懂\n· 原来首屏是 8 张一样大的卡，真正想问的「谁占地方」排在第 5 屏；而且同一句话会重复出现——「数据旧了」出现 6 次、「能删的」3 次、「比上次」2 次。\n· 现在：空间选择收成一行；结论只有一句话（谁是最大的，占多少）；能删的数量放进页签；过期提示并进页头。整页从九层压到六层。\n· 目录名下面给看不懂的目录加白话说明（如 1000=影音库），常见的 docker、backup 不再解释。\n· 点进目录看大文件时，有明确的「存储 1 / 1000 / 最大的文件」面包屑和返回按钮。\n\n【新增】清理反馈 + 复制路径\n· 删除文件后会告诉你这次腾出了多少、累计释放多少，数字会保存，关掉页面再打开还在。\n· 文件表每行加了「复制路径」按钮，方便去文件管理里找原文件。（浏览器不让自动复制时会弹出可手动复制的框。）\n\n安装包：x86_64 机器装 cowbutler-1.0.61-x86_64.fpk，ARM 机器装 cowbutler-1.0.61-arm64.fpk。应用中心 → 手动安装，或在牛管家「软件设置 → 检查更新」升级。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.60-x86_64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.60-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.60-x86_64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.60-x86_64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.61-x86_64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.61-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.61-x86_64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.61-x86_64.fpk"
       ],
-      "size": 23252897,
-      "sha256": "668d3c1bd5bffc3b2915faa592c6e0a2bd10dafebf1c6ef466afbf3eccd3cdc5"
-    },
-    "arm64": {
-      "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.60-arm64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.60-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.60-arm64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.60-arm64.fpk"
-      ],
-      "size": 22845406,
-      "sha256": "8c1e83185f435daaa85d0f2ef39b3c943542ae92e33fae66fad30612e9e7b8cd"
+      "size": 23253629,
+      "sha256": "53aba8768d336d7de63496c7d3483d20431f7fcd2f84b4a980c0e874204d6a66"
     }
   },
   "docker_mirrors": [
