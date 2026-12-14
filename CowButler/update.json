@@ -1,27 +1,17 @@
 {
-  "version": "1.0.67",
+  "version": "1.0.68",
   "published_at": "2026-12-14",
-  "notes": "修复：软件设置 → 网络 → 联网代理填不了代理地址（开关关着时地址框被禁用，打开开关又提示先填地址，两边互相锁死）。现在地址框随时可填、填好再打开开关即生效；提示文案统一、示例地址加「例如」、空地址点开关自动聚焦地址框；并修好开关显示与状态不同步、自动保存失败不给提示。",
+  "notes": "修复：打开牛管家唤醒休眠硬盘（启动预热清理扫描会遍历各卷应用/下载/共享目录，现在改为进清理页才扫）；清理补齐 @appmeta / @appshare / @apptemp 的卸载残留；功耗新增「实测整机功率」校准（估算与实测差约 10W）；硬盘 CRC 改为只有数值增加才提醒，历史累计不再标黄。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.67-x86_64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.67-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.67-x86_64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.67-x86_64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.68-x86_64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.68-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.68-x86_64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.68-x86_64.fpk"
       ],
-      "size": 23562232,
-      "sha256": "3d8da569ca70c9f09c38a8b68a13a8842861b6cd47ecbac65323133786a72cfa"
-    },
-    "arm64": {
-      "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.67-arm64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.67-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.67-arm64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.67-arm64.fpk"
-      ],
-      "size": 23145706,
-      "sha256": "96892db7d999036761bff4d36361facdb878e00445c3870054dd573330b12c97"
+      "size": 23564406,
+      "sha256": "c6b8598b3407b48495750c7f768043b4da38852bf2bcd095fa33faca38d8e3f9"
     }
   },
   "docker_mirrors": [
