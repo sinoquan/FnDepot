@@ -1,27 +1,17 @@
 {
-  "version": "1.0.66",
+  "version": "1.0.67",
   "published_at": "2026-12-14",
-  "notes": "牛管家 CowButler 1.0.66（飞牛 fnOS）\n\n这一版修了一个容器检查更新的漏报问题。从 1.0.65 升级即可。\n\n【修复】容器有更新却不提示\n有用户反馈：MoviePilot（mpv3-moviepilot）这样的容器，在镜像站/官网明明能看到新版本，但在牛管家点「检查容器更新」却什么都不显示，以为没更新。\n\n原因是牛管家查更新时会依次询问几个 Docker 加速源。原来只要第一个源回答成功就停止——如果那个源缓存了旧清单（摘要和你本地一样），就直接判定「没更新」，不再问后面的源。这类几乎天天发版的镜像，加速源缓存滞后几分钟到几小时很常见，正好踩中。\n\n现在改成：第一个源说「一样」也不急着下结论，继续问后面的源；只要有一个源说「不一样」，就报「可更新」。缓存旧的源骗不过去了。\n\n安装包：x86_64 机器装 cowbutler-1.0.66-x86_64.fpk，ARM 机器装 cowbutler-1.0.66-arm64.fpk。应用中心 → 手动安装，或在牛管家「软件设置 → 检查更新」升级。\n\n有问题、有建议，加我 QQ 229123056，或者直接在我发布帖底下回。",
+  "notes": "修复：软件设置 → 网络 → 联网代理填不了代理地址（开关关着时地址框被禁用，打开开关又提示先填地址，两边互相锁死）。现在地址框随时可填、填好再打开开关即生效；提示文案统一、示例地址加「例如」、空地址点开关自动聚焦地址框；并修好开关显示与状态不同步、自动保存失败不给提示。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.66-x86_64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.66-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.66-x86_64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.66-x86_64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.67-x86_64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.67-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.67-x86_64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.67-x86_64.fpk"
       ],
-      "size": 23540101,
-      "sha256": "0f699d6e05ea4b08d1c489ae7f99146c960cabb19e93c7f843d135145c773b33"
-    },
-    "arm64": {
-      "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.66-arm64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.66-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.66-arm64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.66-arm64.fpk"
-      ],
-      "size": 23128919,
-      "sha256": "96d8459a40844ad76950a946c9af792ceb7002fd9fdaec6e73081a8be94f62b3"
+      "size": 23562232,
+      "sha256": "3d8da569ca70c9f09c38a8b68a13a8842861b6cd47ecbac65323133786a72cfa"
     }
   },
   "docker_mirrors": [
