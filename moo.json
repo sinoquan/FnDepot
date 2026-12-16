@@ -11,7 +11,7 @@
   "apps": {
     "cowbutler": {
       "display_name": "牛管家",
-      "version": "1.0.69",
+      "version": "1.0.70",
       "platform": [
         "arm",
         "x86"
@@ -33,6 +33,24 @@
       "first_release_at": "2026-12-14T00:00:00+08:00",
       "updated_at": "2026-12-16T00:00:00+08:00",
       "releases": {
+        "1.0.70": {
+          "changelog": "1.0.70：修复：1.0.69 安装包漏带 ui/images 应用图标——装上后桌面上的牛管家图标变成空白、窗口标题栏图标也是一张碎图，快捷桌面「添加桌面图标」报「飞牛应用目录不存在，无法生成桌面图标」；现已把 ui/images/icon_64.png 与 icon_256.png 打回安装包并在签名校验里强制检查，同时图标目录缺失（上一级 ui 还在）时自动补建；修复：网络工具「抓包」页签整页空白、连通性「导出给路由器」永远失败；Docker 实时日志切换容器或点重连后卡在「已暂停」；CPU 压测手动停止被误报为「通过·散热过关」，现单列为「已手动停止（未跑满）」，过温结论标红、历史行可展开温度曲线与实跑时长；智能自动刷流因本地时间按 UTC 解析导致永不触发；传感器趋势 1h/24h 未按时间窗裁剪、节点列表接口偶发卡 10~20 秒；变化时间线读取失败伪装成「还没有清单」、角标被筛选带偏，并补「本机已隐藏·恢复」；配置迁移如实说明只导出不提供导入并新增下载 JSON；清理接口增加确认参数；工具箱与通知/AI 提示里旧页面名统一为现菜单名；压测历史、路由深链、关于页更新状态、快捷桌面重开桌面等一批界面与文案修正。",
+          "updated_at": "2026-12-16T00:00:00+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.70-x86_64.fpk",
+              "sha256": "7b374e156a8244d1f025c3537ea7f57d59b52694e1ca9a22f65c7eedb2b49430",
+              "size": 23636421,
+              "size_mb": 22.54
+            },
+            "arm": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.70-arm64.fpk",
+              "sha256": "565f7b087afe560e2aba9db97a599d19992ade7ef8a1b213636a4214d311ebb3",
+              "size": 23223984,
+              "size_mb": 22.15
+            }
+          }
+        },
         "1.0.69": {
           "changelog": "1.0.69：修复内网穿透页偶发「读不到内网穿透配置：HTTP 500」；巡检全量修复：清理与隔离更安全（只删最近一次扫描命中的项目，系统/受保护目录与符号链接一律拒绝）、后台配置保存不再互相覆盖、流量消耗器禁止访问内网地址、回收站目录参数严格校验；界面与体验：流量消耗器「走系统代理」可以保存、离开网络页停止后台轮询、连接来源国旗恢复显示、永久封禁/全部封禁/「帮我改」先确认并如实反馈成败、体检忽略可恢复并说明只在本机隐藏、进程整行可看详情并结束、清理页不再自动扫描、数据缺失不再白屏；另修：监控大屏手机竖版流式布局与横向溢出、应用商店可更新按版本比较防降级、CPU 压测过温判定失败并加事前确认、390 手机端裁切、路由支持后退与 hash 切换、后台标签不再轮询。",
           "updated_at": "2026-12-16T00:00:00+08:00",
@@ -66,24 +84,6 @@
               "sha256": "a1786a20de6c517b1c9ee73184106bb9524652521c1f97abfa80211689d5dca6",
               "size": 23152373,
               "size_mb": 22.08
-            }
-          }
-        },
-        "1.0.67": {
-          "changelog": "修复：软件设置 → 网络 → 联网代理填不了代理地址（开关关着时地址框被禁用，打开开关又提示先填地址，两边互相锁死）。现在地址框随时可填、填好再打开开关即生效；提示文案统一、示例地址加「例如」、空地址点开关自动聚焦地址框；并修好开关显示与状态不同步、自动保存失败不给提示。",
-          "updated_at": "2026-12-14T00:00:00+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.67-x86_64.fpk",
-              "sha256": "3d8da569ca70c9f09c38a8b68a13a8842861b6cd47ecbac65323133786a72cfa",
-              "size": 23562232,
-              "size_mb": 22.47
-            },
-            "arm": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.67-arm64.fpk",
-              "sha256": "96892db7d999036761bff4d36361facdb878e00445c3870054dd573330b12c97",
-              "size": 23145706,
-              "size_mb": 22.07
             }
           }
         }
