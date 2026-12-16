@@ -6,12 +6,12 @@
     "distributor": "依修",
     "homepage": "https://github.com/sinoquan/FnDepot",
     "description": "专为飞牛 fnOS 打造的系统管家：一键体检、垃圾与残留清理、硬盘 SMART 与存储空间、安全巡检、流量统计、Docker 与应用治理。打开即用，不登录、不上传，数据全部留在本机。",
-    "updated_at": "2026-12-14T00:00:00+08:00"
+    "updated_at": "2026-12-16T00:00:00+08:00"
   },
   "apps": {
     "cowbutler": {
       "display_name": "牛管家",
-      "version": "1.0.68",
+      "version": "1.0.69",
       "platform": [
         "arm",
         "x86"
@@ -31,8 +31,26 @@
       "author": "依修",
       "distributor": "依修",
       "first_release_at": "2026-12-14T00:00:00+08:00",
-      "updated_at": "2026-12-14T00:00:00+08:00",
+      "updated_at": "2026-12-16T00:00:00+08:00",
       "releases": {
+        "1.0.69": {
+          "changelog": "1.0.69：修复内网穿透页偶发「读不到内网穿透配置：HTTP 500」；巡检全量修复：清理与隔离更安全（只删最近一次扫描命中的项目，系统/受保护目录与符号链接一律拒绝）、后台配置保存不再互相覆盖、流量消耗器禁止访问内网地址、回收站目录参数严格校验；界面与体验：流量消耗器「走系统代理」可以保存、离开网络页停止后台轮询、连接来源国旗恢复显示、永久封禁/全部封禁/「帮我改」先确认并如实反馈成败、体检忽略可恢复并说明只在本机隐藏、进程整行可看详情并结束、清理页不再自动扫描、数据缺失不再白屏；另修：监控大屏手机竖版流式布局与横向溢出、应用商店可更新按版本比较防降级、CPU 压测过温判定失败并加事前确认、390 手机端裁切、路由支持后退与 hash 切换、后台标签不再轮询。",
+          "updated_at": "2026-12-16T00:00:00+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.69-x86_64.fpk",
+              "sha256": "26764b0f1447631cdfa42a613db325bb5f78992db6ea11bed5e73eb16dd3508a",
+              "size": 23529702,
+              "size_mb": 22.44
+            },
+            "arm": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.69-arm64.fpk",
+              "sha256": "0d9b362d8ba8542354056f0df877d331c600135fa32aed2545d05e94df0d0ffc",
+              "size": 23114348,
+              "size_mb": 22.04
+            }
+          }
+        },
         "1.0.68": {
           "changelog": "修复：打开牛管家唤醒休眠硬盘（启动预热清理扫描会遍历各卷应用/下载/共享目录，现在改为进清理页才扫）；清理补齐 @appmeta / @appshare / @apptemp 的卸载残留；功耗新增「实测整机功率」校准（估算与实测差约 10W）；硬盘 CRC 改为只有数值增加才提醒，历史累计不再标黄。",
           "updated_at": "2026-12-14T00:00:00+08:00",
@@ -66,18 +84,6 @@
               "sha256": "96892db7d999036761bff4d36361facdb878e00445c3870054dd573330b12c97",
               "size": 23145706,
               "size_mb": 22.07
-            }
-          }
-        },
-        "1.0.66": {
-          "changelog": "牛管家 CowButler 1.0.66（飞牛 fnOS）\n\n这一版修了一个容器检查更新的漏报问题。从 1.0.65 升级即可。\n\n【修复】容器有更新却不提示\n有用户反馈：MoviePilot（mpv3-moviepilot）这样的容器，在镜像站/官网明明能看到新版本，但在牛管家点「检查容器更新」却什么都不显示，以为没更新。\n\n原因是牛管家查更新时会依次询问几个 Docker 加速源。原来只要第一个源回答成功就停止——如果那个源缓存了旧清单（摘要和你本地一样），就直接判定「没更新」，不再问后面的源。这类几乎天天发版的镜像，加速源缓存滞后几分钟到几小时很常见，正好踩中。\n\n现在改成：第一个源说「一样」也不急着下结论，继续问后面的源；只要有一个源说「不一样」，就报「可更新」。缓存旧的源骗不过去了。\n\n安装包：x86_64 机器装 cowbutler-1.0.66-x86_64.fpk，ARM 机器装 cowbutler-1.0.66-arm64.fpk。应用中心 → 手动安装，或在牛管家「软件设置 → 检查更新」升级。\n\n有问题、有建议，加我 QQ 229123056，或者直接在我发布帖底下回。",
-          "updated_at": "2026-12-14T00:00:00+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.66-x86_64.fpk",
-              "sha256": "0f699d6e05ea4b08d1c489ae7f99146c960cabb19e93c7f843d135145c773b33",
-              "size": 23540101,
-              "size_mb": 22.45
             }
           }
         }
