@@ -6,12 +6,12 @@
     "distributor": "依修",
     "homepage": "https://github.com/sinoquan/FnDepot",
     "description": "专为飞牛 fnOS 打造的系统管家：一键体检、垃圾与残留清理、硬盘 SMART 与存储空间、安全巡检、流量统计、Docker 与应用治理。打开即用，不登录、不上传，数据全部留在本机。",
-    "updated_at": "2026-12-16T00:00:00+08:00"
+    "updated_at": "2026-12-17T00:00:00+08:00"
   },
   "apps": {
     "cowbutler": {
       "display_name": "牛管家",
-      "version": "1.0.70",
+      "version": "1.0.71",
       "platform": [
         "arm",
         "x86"
@@ -30,9 +30,27 @@
       "bug_report_url": "https://github.com/sinoquan/FnDepot/issues",
       "author": "依修",
       "distributor": "依修",
-      "first_release_at": "2026-12-14T00:00:00+08:00",
-      "updated_at": "2026-12-16T00:00:00+08:00",
+      "first_release_at": "2026-12-16T00:00:00+08:00",
+      "updated_at": "2026-12-17T00:00:00+08:00",
       "releases": {
+        "1.0.71": {
+          "changelog": "1.0.71：全站体验优化与手机端全面返修。通知中心「AI 看看」自动带上下文；通知与首页写清谁/影响/建议并可直达处理或定位规则；端口被占显示占用者；Docker 自动更新每轮都留操作记录（无需更新也记，逐个容器记录完成时间与镜像旧→新摘要，通知直达结果）；手机底部导航改「首页/看护/设备/访问/系统」五大类；逐页重排：按钮同排同高不裁字不溢出，页签不截字、硬件五页签一排、Docker 七页签固定四列，开关统一，服务进程端口徽章不裁切，反向代理规则卡 URL 完整显示且编辑删除收小，访问总览「暂停/一键开通」同高、「新规则/管理」贴回标题行，内网穿透表单与日志按钮归位，流量趋势时间分段不竖折，应用工具条不截字且未加载图标显首字，快捷桌面地址完整，关于页 QQ 复制同行，快照删除圆钮，清理页未扫描只留引导卡；体检按钮去省略号，首页副信息完整换行，系统日志去重，安全 60 分结论与扣分公式改人话，域名解析 IPv4/IPv6 盒等宽与停止图标，访问总览内网穿透部分运行标「部分运行」，刷流文案与账本带标签，通知已处理与加速源排序钮样式统一。",
+          "updated_at": "2026-12-17T00:00:00+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.71-x86_64.fpk",
+              "sha256": "8d18f9fc77a2254e66519e226bad0c847cec4a262d579ca733605f6d94fb0b20",
+              "size": 23710310,
+              "size_mb": 22.61
+            },
+            "arm": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.71-arm64.fpk",
+              "sha256": "276f59795c48ee0b15f45bb45ce05189a7727398899683d4a7d108b349d92002",
+              "size": 23294556,
+              "size_mb": 22.22
+            }
+          }
+        },
         "1.0.70": {
           "changelog": "1.0.70：修复：1.0.69 安装包漏带 ui/images 应用图标——装上后桌面上的牛管家图标变成空白、窗口标题栏图标也是一张碎图，快捷桌面「添加桌面图标」报「飞牛应用目录不存在，无法生成桌面图标」；现已把 ui/images/icon_64.png 与 icon_256.png 打回安装包并在签名校验里强制检查，同时图标目录缺失（上一级 ui 还在）时自动补建；修复：网络工具「抓包」页签整页空白、连通性「导出给路由器」永远失败；Docker 实时日志切换容器或点重连后卡在「已暂停」；CPU 压测手动停止被误报为「通过·散热过关」，现单列为「已手动停止（未跑满）」，过温结论标红、历史行可展开温度曲线与实跑时长；智能自动刷流因本地时间按 UTC 解析导致永不触发；传感器趋势 1h/24h 未按时间窗裁剪、节点列表接口偶发卡 10~20 秒；变化时间线读取失败伪装成「还没有清单」、角标被筛选带偏，并补「本机已隐藏·恢复」；配置迁移如实说明只导出不提供导入并新增下载 JSON；清理接口增加确认参数；工具箱与通知/AI 提示里旧页面名统一为现菜单名；压测历史、路由深链、关于页更新状态、快捷桌面重开桌面等一批界面与文案修正。",
           "updated_at": "2026-12-16T00:00:00+08:00",
@@ -66,24 +84,6 @@
               "sha256": "0d9b362d8ba8542354056f0df877d331c600135fa32aed2545d05e94df0d0ffc",
               "size": 23114348,
               "size_mb": 22.04
-            }
-          }
-        },
-        "1.0.68": {
-          "changelog": "修复：打开牛管家唤醒休眠硬盘（启动预热清理扫描会遍历各卷应用/下载/共享目录，现在改为进清理页才扫）；清理补齐 @appmeta / @appshare / @apptemp 的卸载残留；功耗新增「实测整机功率」校准（估算与实测差约 10W）；硬盘 CRC 改为只有数值增加才提醒，历史累计不再标黄。",
-          "updated_at": "2026-12-14T00:00:00+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.68-x86_64.fpk",
-              "sha256": "c6b8598b3407b48495750c7f768043b4da38852bf2bcd095fa33faca38d8e3f9",
-              "size": 23564406,
-              "size_mb": 22.47
-            },
-            "arm": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.68-arm64.fpk",
-              "sha256": "a1786a20de6c517b1c9ee73184106bb9524652521c1f97abfa80211689d5dca6",
-              "size": 23152373,
-              "size_mb": 22.08
             }
           }
         }
