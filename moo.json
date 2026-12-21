@@ -11,7 +11,7 @@
   "apps": {
     "cowbutler": {
       "display_name": "牛管家",
-      "version": "1.0.75",
+      "version": "1.0.76",
       "platform": [
         "arm",
         "x86"
@@ -30,9 +30,27 @@
       "bug_report_url": "https://github.com/sinoquan/FnDepot/issues",
       "author": "依修",
       "distributor": "依修",
-      "first_release_at": "2026-12-18T00:00:00+08:00",
+      "first_release_at": "2026-12-21T00:00:00+08:00",
       "updated_at": "2026-12-21T00:00:00+08:00",
       "releases": {
+        "1.0.76": {
+          "changelog": "1.0.76：新增：全站深色模式：默认跟随系统，侧栏底部和「软件设置 → 外观」都能切浅色 / 深色 / 跟随系统，点一下立即生效并记住选择；全部页面、图表、弹窗、手机底栏都做了深色；深色采用中性炭黑，贴合飞牛暗色外壳；社区应用等真实图片图标加浅色底托，深色下不再发黑。修复：浅色下几组偏淡的文字与图表色调深一档（三级文字、图表绿/橙/青、状态文字、紫系磁贴），看起来更清楚。",
+          "updated_at": "2026-12-21T00:00:00+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.76-x86_64.fpk",
+              "sha256": "1a998d10e8d52516ef293e82a376f3223ad5e506790abb4869434f7aac392ad5",
+              "size": 23729018,
+              "size_mb": 22.63
+            },
+            "arm": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.76-arm64.fpk",
+              "sha256": "b3fb004bf68dab33344bc5c094b91039510c777ede41e1f3da9ad4f1f201d8f6",
+              "size": 23313487,
+              "size_mb": 22.23
+            }
+          }
+        },
         "1.0.75": {
           "changelog": "1.0.75：Docker 容器页改版「摘要优先」：列表从 9 列收到 7 列，每行一句话状态（健康检查、退出码、运行时长、频繁重启、版本钉死）+ CPU / 内存 / 端口，端口全部可点，停止的容器不再显示一堆 0；展开区改为「要注意的 → 4 格数据 → 一排动作 → 7 行折叠摘要」，原来藏在三点菜单里的操作全部摆出来；接口补齐启动/停止时间、退出码、是否被 OOM 杀掉、最近 10 分钟重启次数、内存上限与结构化健康检查；列表刷新 3 秒 → 6 秒。",
           "updated_at": "2026-12-21T00:00:00+08:00",
@@ -66,24 +84,6 @@
               "sha256": "2e6d2a25558485b19b1fa459f3e31ecb0d99dc8d753311c513d2891672b111cf",
               "size": 23279917,
               "size_mb": 22.2
-            }
-          }
-        },
-        "1.0.73": {
-          "changelog": "1.0.73：修复：社区应用打开报 raw.githubusercontent.com 超时（应用源改多镜像快速回退：代理/gh-proxy/ghfast/jsDelivr 等，1~2 秒拿到清单，失败保留旧清单并给人话提示）；实时防护开关/页签点击即时响应（乐观更新+预加载+后台补 watch，保存不再卡「保存中…」，开启自动回填默认监控目录）。优化：一键体检改为「结论先行」（大分数+一句结论+三个数字+迷你趋势，只展开风险/关注，其余收进折叠）；威胁防护安全总览改为「态势总览」（分数环+结论+扣分口径，四个数字一行，三道防线一列三行点开看明细，时间线默认 4 条）；快捷桌面单卡恢复左对齐、用法入口移到标题后；系统设置恢复整宽左对齐；社区应用默认列表视图，搜索筛选并入页签同一行、页签只留选中蓝线；删除内网穿透顶部运行总览条与社区应用顶部统计条。",
-          "updated_at": "2026-12-18T00:00:00+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.73-x86_64.fpk",
-              "sha256": "84d33d30e05b1c69368ef756fac0935af3bc6123da3d9fcfd825bc0ee3994a4c",
-              "size": 23739553,
-              "size_mb": 22.64
-            },
-            "arm": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.73-arm64.fpk",
-              "sha256": "e8389b554509a5770ae93e6d972ad26555c61d2d471626de7537542a99dee7c3",
-              "size": 23320583,
-              "size_mb": 22.24
             }
           }
         }
