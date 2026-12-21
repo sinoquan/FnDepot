@@ -1,27 +1,27 @@
 {
-  "version": "1.0.73",
-  "published_at": "2026-12-18",
-  "notes": "1.0.73：修复：社区应用打开报 raw.githubusercontent.com 超时（应用源改多镜像快速回退：代理/gh-proxy/ghfast/jsDelivr 等，1~2 秒拿到清单，失败保留旧清单并给人话提示）；实时防护开关/页签点击即时响应（乐观更新+预加载+后台补 watch，保存不再卡「保存中…」，开启自动回填默认监控目录）。优化：一键体检改为「结论先行」（大分数+一句结论+三个数字+迷你趋势，只展开风险/关注，其余收进折叠）；威胁防护安全总览改为「态势总览」（分数环+结论+扣分口径，四个数字一行，三道防线一列三行点开看明细，时间线默认 4 条）；快捷桌面单卡恢复左对齐、用法入口移到标题后；系统设置恢复整宽左对齐；社区应用默认列表视图，搜索筛选并入页签同一行、页签只留选中蓝线；删除内网穿透顶部运行总览条与社区应用顶部统计条。",
+  "version": "1.0.74",
+  "published_at": "2026-12-21",
+  "notes": "1.0.74：性能：页面/脚本/样式启用 gzip，首屏下载量约 3.9 MB → 1 MB（index.html 461 KB → 118 KB）。清理：删除 13 条无人调用的接口、50 个后端死函数与前端 23 处未引用代码（功能不变）。优化：坏道扫描选盘下拉显示品牌与 HDD/SSD（如 sdd · 希捷 ST500LM021-1KJ152 · HDD · 465.8 GB），一眼看出是哪块盘。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.73-x86_64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.73-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.73-x86_64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.73-x86_64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.74-x86_64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.74-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.74-x86_64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.74-x86_64.fpk"
       ],
-      "size": 23739553,
-      "sha256": "84d33d30e05b1c69368ef756fac0935af3bc6123da3d9fcfd825bc0ee3994a4c"
+      "size": 23701121,
+      "sha256": "106ee00f3d31507f2e8cb66397feac1f8264aca7b7e401538971aa2625ab1414"
     },
     "arm64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.73-arm64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.73-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.73-arm64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.73-arm64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.74-arm64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.74-arm64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.74-arm64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.74-arm64.fpk"
       ],
-      "size": 23320583,
-      "sha256": "e8389b554509a5770ae93e6d972ad26555c61d2d471626de7537542a99dee7c3"
+      "size": 23279917,
+      "sha256": "2e6d2a25558485b19b1fa459f3e31ecb0d99dc8d753311c513d2891672b111cf"
     }
   },
   "docker_mirrors": [
