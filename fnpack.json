@@ -752,9 +752,25 @@
               "size": 23320583
             }
           }
+        },
+        "1.0.74": {
+          "changelog": "1.0.74：性能：页面/脚本/样式启用 gzip，首屏下载量约 3.9 MB → 1 MB（index.html 461 KB → 118 KB）。清理：删除 13 条无人调用的接口、50 个后端死函数与前端 23 处未引用代码（功能不变）。优化：坏道扫描选盘下拉显示品牌与 HDD/SSD（如 sdd · 希捷 ST500LM021-1KJ152 · HDD · 465.8 GB），一眼看出是哪块盘。",
+          "updated_at": "2026-12-21T12:41:23+0800",
+          "packages": {
+            "x86": {
+              "download_url": "cowbutler/fpk/cowbutler-1.0.74-x86_64.fpk",
+              "sha256": "106ee00f3d31507f2e8cb66397feac1f8264aca7b7e401538971aa2625ab1414",
+              "size": 23701121
+            },
+            "arm": {
+              "download_url": "cowbutler/fpk/cowbutler-1.0.74-arm64.fpk",
+              "sha256": "2e6d2a25558485b19b1fa459f3e31ecb0d99dc8d753311c513d2891672b111cf",
+              "size": 23279917
+            }
+          }
         }
       },
-      "version": "1.0.73"
+      "version": "1.0.74"
     }
   }
 }
