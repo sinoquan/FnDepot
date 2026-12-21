@@ -6,12 +6,12 @@
     "distributor": "依修",
     "homepage": "https://github.com/sinoquan/FnDepot",
     "description": "专为飞牛 fnOS 打造的系统管家：一键体检、垃圾与残留清理、硬盘 SMART 与存储空间、安全巡检、流量统计、Docker 与应用治理。打开即用，不登录、不上传，数据全部留在本机。",
-    "updated_at": "2026-12-18T00:00:00+08:00"
+    "updated_at": "2026-12-21T00:00:00+08:00"
   },
   "apps": {
     "cowbutler": {
       "display_name": "牛管家",
-      "version": "1.0.73",
+      "version": "1.0.74",
       "platform": [
         "arm",
         "x86"
@@ -30,9 +30,27 @@
       "bug_report_url": "https://github.com/sinoquan/FnDepot/issues",
       "author": "依修",
       "distributor": "依修",
-      "first_release_at": "2026-12-17T00:00:00+08:00",
-      "updated_at": "2026-12-18T00:00:00+08:00",
+      "first_release_at": "2026-12-18T00:00:00+08:00",
+      "updated_at": "2026-12-21T00:00:00+08:00",
       "releases": {
+        "1.0.74": {
+          "changelog": "1.0.74：性能：页面/脚本/样式启用 gzip，首屏下载量约 3.9 MB → 1 MB（index.html 461 KB → 118 KB）。清理：删除 13 条无人调用的接口、50 个后端死函数与前端 23 处未引用代码（功能不变）。优化：坏道扫描选盘下拉显示品牌与 HDD/SSD（如 sdd · 希捷 ST500LM021-1KJ152 · HDD · 465.8 GB），一眼看出是哪块盘。",
+          "updated_at": "2026-12-21T00:00:00+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.74-x86_64.fpk",
+              "sha256": "106ee00f3d31507f2e8cb66397feac1f8264aca7b7e401538971aa2625ab1414",
+              "size": 23701121,
+              "size_mb": 22.6
+            },
+            "arm": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.74-arm64.fpk",
+              "sha256": "2e6d2a25558485b19b1fa459f3e31ecb0d99dc8d753311c513d2891672b111cf",
+              "size": 23279917,
+              "size_mb": 22.2
+            }
+          }
+        },
         "1.0.73": {
           "changelog": "1.0.73：修复：社区应用打开报 raw.githubusercontent.com 超时（应用源改多镜像快速回退：代理/gh-proxy/ghfast/jsDelivr 等，1~2 秒拿到清单，失败保留旧清单并给人话提示）；实时防护开关/页签点击即时响应（乐观更新+预加载+后台补 watch，保存不再卡「保存中…」，开启自动回填默认监控目录）。优化：一键体检改为「结论先行」（大分数+一句结论+三个数字+迷你趋势，只展开风险/关注，其余收进折叠）；威胁防护安全总览改为「态势总览」（分数环+结论+扣分口径，四个数字一行，三道防线一列三行点开看明细，时间线默认 4 条）；快捷桌面单卡恢复左对齐、用法入口移到标题后；系统设置恢复整宽左对齐；社区应用默认列表视图，搜索筛选并入页签同一行、页签只留选中蓝线；删除内网穿透顶部运行总览条与社区应用顶部统计条。",
           "updated_at": "2026-12-18T00:00:00+08:00",
@@ -65,24 +83,6 @@
               "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.72-arm64.fpk",
               "sha256": "c28f9640a425c6f991d15ba9d1582258573ba53e4716be85d25e2b8718badedb",
               "size": 23301398,
-              "size_mb": 22.22
-            }
-          }
-        },
-        "1.0.71": {
-          "changelog": "1.0.71：全站体验优化与手机端全面返修。通知中心「AI 看看」自动带上下文；通知与首页写清谁/影响/建议并可直达处理或定位规则；端口被占显示占用者；Docker 自动更新每轮都留操作记录（无需更新也记，逐个容器记录完成时间与镜像旧→新摘要，通知直达结果）；手机底部导航改「首页/看护/设备/访问/系统」五大类；逐页重排：按钮同排同高不裁字不溢出，页签不截字、硬件五页签一排、Docker 七页签固定四列，开关统一，服务进程端口徽章不裁切，反向代理规则卡 URL 完整显示且编辑删除收小，访问总览「暂停/一键开通」同高、「新规则/管理」贴回标题行，内网穿透表单与日志按钮归位，流量趋势时间分段不竖折，应用工具条不截字且未加载图标显首字，快捷桌面地址完整，关于页 QQ 复制同行，快照删除圆钮，清理页未扫描只留引导卡；体检按钮去省略号，首页副信息完整换行，系统日志去重，安全 60 分结论与扣分公式改人话，域名解析 IPv4/IPv6 盒等宽与停止图标，访问总览内网穿透部分运行标「部分运行」，刷流文案与账本带标签，通知已处理与加速源排序钮样式统一。",
-          "updated_at": "2026-12-17T00:00:00+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.71-x86_64.fpk",
-              "sha256": "8d18f9fc77a2254e66519e226bad0c847cec4a262d579ca733605f6d94fb0b20",
-              "size": 23710310,
-              "size_mb": 22.61
-            },
-            "arm": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.71-arm64.fpk",
-              "sha256": "276f59795c48ee0b15f45bb45ce05189a7727398899683d4a7d108b349d92002",
-              "size": 23294556,
               "size_mb": 22.22
             }
           }
