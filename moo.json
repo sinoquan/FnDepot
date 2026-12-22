@@ -6,12 +6,12 @@
     "distributor": "依修",
     "homepage": "https://github.com/sinoquan/FnDepot",
     "description": "专为飞牛 fnOS 打造的系统管家：一键体检、垃圾与残留清理、硬盘 SMART 与存储空间、安全巡检、流量统计、Docker 与应用治理。打开即用，不登录、不上传，数据全部留在本机。",
-    "updated_at": "2026-12-21T00:00:00+08:00"
+    "updated_at": "2026-12-22T00:00:00+08:00"
   },
   "apps": {
     "cowbutler": {
       "display_name": "牛管家",
-      "version": "1.0.76",
+      "version": "1.0.77",
       "platform": [
         "arm",
         "x86"
@@ -31,8 +31,26 @@
       "author": "依修",
       "distributor": "依修",
       "first_release_at": "2026-12-21T00:00:00+08:00",
-      "updated_at": "2026-12-21T00:00:00+08:00",
+      "updated_at": "2026-12-22T00:00:00+08:00",
       "releases": {
+        "1.0.77": {
+          "changelog": "1.0.77：修复：内网穿透 FRP 状态误报：frpc 0.61 重连成功后日志写的是「login to server success」，程序只认旧版的「succeed」，导致一次断线后一直显示未连接、错误信息还卡在旧的 connection refused；现在两种写法都认，「start proxy success」也算已连上，最后一条相关日志说了算，重连成功后自动清掉旧报错（frps 重启或网络闪断后状态自己恢复，不用再清日志重启服务）。",
+          "updated_at": "2026-12-22T00:00:00+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.77-x86_64.fpk",
+              "sha256": "4327c177f87ddc69572d0ae7609317740bc45161806c9f52c1a9311219fac6c1",
+              "size": 23729829,
+              "size_mb": 22.63
+            },
+            "arm": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.77-arm64.fpk",
+              "sha256": "b7e5214e7f2a1b162e4c2846979b246f6cdda2d40ee9e71fad1ed832475a709c",
+              "size": 23313587,
+              "size_mb": 22.23
+            }
+          }
+        },
         "1.0.76": {
           "changelog": "1.0.76：新增：全站深色模式：默认跟随系统，侧栏底部和「软件设置 → 外观」都能切浅色 / 深色 / 跟随系统，点一下立即生效并记住选择；全部页面、图表、弹窗、手机底栏都做了深色；深色采用中性炭黑，贴合飞牛暗色外壳；社区应用等真实图片图标加浅色底托，深色下不再发黑。修复：浅色下几组偏淡的文字与图表色调深一档（三级文字、图表绿/橙/青、状态文字、紫系磁贴），看起来更清楚。",
           "updated_at": "2026-12-21T00:00:00+08:00",
@@ -66,24 +84,6 @@
               "sha256": "7317743478148b0521aa081489b587e691813e1a49fbad57d65188c7045e08cb",
               "size": 23302028,
               "size_mb": 22.22
-            }
-          }
-        },
-        "1.0.74": {
-          "changelog": "1.0.74：性能：页面/脚本/样式启用 gzip，首屏下载量约 3.9 MB → 1 MB（index.html 461 KB → 118 KB）。清理：删除 13 条无人调用的接口、50 个后端死函数与前端 23 处未引用代码（功能不变）。优化：坏道扫描选盘下拉显示品牌与 HDD/SSD（如 sdd · 希捷 ST500LM021-1KJ152 · HDD · 465.8 GB），一眼看出是哪块盘。",
-          "updated_at": "2026-12-21T00:00:00+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.74-x86_64.fpk",
-              "sha256": "106ee00f3d31507f2e8cb66397feac1f8264aca7b7e401538971aa2625ab1414",
-              "size": 23701121,
-              "size_mb": 22.6
-            },
-            "arm": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.74-arm64.fpk",
-              "sha256": "2e6d2a25558485b19b1fa459f3e31ecb0d99dc8d753311c513d2891672b111cf",
-              "size": 23279917,
-              "size_mb": 22.2
             }
           }
         }
