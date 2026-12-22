@@ -800,9 +800,25 @@
               "size": 23313487
             }
           }
+        },
+        "1.0.77": {
+          "changelog": "1.0.77：修复：内网穿透 FRP 状态误报：frpc 0.61 重连成功后日志写的是「login to server success」，程序只认旧版的「succeed」，导致一次断线后一直显示未连接、错误信息还卡在旧的 connection refused；现在两种写法都认，「start proxy success」也算已连上，最后一条相关日志说了算，重连成功后自动清掉旧报错（frps 重启或网络闪断后状态自己恢复，不用再清日志重启服务）。",
+          "updated_at": "2026-12-22T12:51:31+0800",
+          "packages": {
+            "x86": {
+              "download_url": "cowbutler/fpk/cowbutler-1.0.77-x86_64.fpk",
+              "sha256": "4327c177f87ddc69572d0ae7609317740bc45161806c9f52c1a9311219fac6c1",
+              "size": 23729829
+            },
+            "arm": {
+              "download_url": "cowbutler/fpk/cowbutler-1.0.77-arm64.fpk",
+              "sha256": "b7e5214e7f2a1b162e4c2846979b246f6cdda2d40ee9e71fad1ed832475a709c",
+              "size": 23313587
+            }
+          }
         }
       },
-      "version": "1.0.76"
+      "version": "1.0.77"
     }
   }
 }
