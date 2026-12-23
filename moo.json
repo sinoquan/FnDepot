@@ -6,12 +6,12 @@
     "distributor": "依修",
     "homepage": "https://github.com/sinoquan/FnDepot",
     "description": "专为飞牛 fnOS 打造的系统管家：一键体检、垃圾与残留清理、硬盘 SMART 与存储空间、安全巡检、流量统计、Docker 与应用治理。打开即用，不登录、不上传，数据全部留在本机。",
-    "updated_at": "2026-12-22T00:00:00+08:00"
+    "updated_at": "2026-12-24T00:00:00+08:00"
   },
   "apps": {
     "cowbutler": {
       "display_name": "牛管家",
-      "version": "1.0.78",
+      "version": "1.0.82",
       "platform": [
         "arm",
         "x86"
@@ -30,9 +30,27 @@
       "bug_report_url": "https://github.com/sinoquan/FnDepot/issues",
       "author": "依修",
       "distributor": "依修",
-      "first_release_at": "2026-12-21T00:00:00+08:00",
-      "updated_at": "2026-12-22T00:00:00+08:00",
+      "first_release_at": "2026-12-22T00:00:00+08:00",
+      "updated_at": "2026-12-24T00:00:00+08:00",
       "releases": {
+        "1.0.82": {
+          "changelog": "1.0.82：新增：联网加速「端口设置」——HTTP / SOCKS5 端口可改（控制端口不开放），内核热切不重启、失败回滚；「订阅详情」——点订阅卡展开节点卡片墙，连不上的节点标红；「多订阅来源标注」——节点名旁标出来自哪条订阅。调整：空间分析并入「系统清理」成为第二个页签，菜单少一项；「怎么用」拆成独立页签、容器清单按已配/没配分组。修复：连接页整页报错（内核端口字段返回字符串）；同名订阅节点串号；单订阅时 [VIP] 等标记被误剥且搜不到；4 个地区缩写显示成「··」；停机时仍显示死地址、无订阅时无推荐入口、内核没装时开关仍可点等边界问题；页签可键盘切换。",
+          "updated_at": "2026-12-24T00:00:00+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.82-x86_64.fpk",
+              "sha256": "2a10605522dea8809da309097a369684abc911f8c5d2755e422484faea6a4e6a",
+              "size": 23933845,
+              "size_mb": 22.83
+            },
+            "arm": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.82-arm64.fpk",
+              "sha256": "1318ce98cf1e8616c993ebc48cb5ad17b160104b94124eb2cf2d8b79df018e98",
+              "size": 23509892,
+              "size_mb": 22.42
+            }
+          }
+        },
         "1.0.78": {
           "changelog": "1.0.78：修复：反代「正在连接」列表残留：客户端中途取消（206 分片流最常见）时条目没被摘掉，一直卡在列表里只能重启才清；现在请求无论怎么结束都会摘条目，异常中断也会补记一条访问日志。另外进行中条目现在显示已传字节并区分「已响应头 / 传输中」，连续 10 分钟没有任何字节活动的条目自动清掉（WebSocket 不受影响）。",
           "updated_at": "2026-12-22T00:00:00+08:00",
@@ -65,24 +83,6 @@
               "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.77-arm64.fpk",
               "sha256": "b7e5214e7f2a1b162e4c2846979b246f6cdda2d40ee9e71fad1ed832475a709c",
               "size": 23313587,
-              "size_mb": 22.23
-            }
-          }
-        },
-        "1.0.76": {
-          "changelog": "1.0.76：新增：全站深色模式：默认跟随系统，侧栏底部和「软件设置 → 外观」都能切浅色 / 深色 / 跟随系统，点一下立即生效并记住选择；全部页面、图表、弹窗、手机底栏都做了深色；深色采用中性炭黑，贴合飞牛暗色外壳；社区应用等真实图片图标加浅色底托，深色下不再发黑。修复：浅色下几组偏淡的文字与图表色调深一档（三级文字、图表绿/橙/青、状态文字、紫系磁贴），看起来更清楚。",
-          "updated_at": "2026-12-21T00:00:00+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.76-x86_64.fpk",
-              "sha256": "1a998d10e8d52516ef293e82a376f3223ad5e506790abb4869434f7aac392ad5",
-              "size": 23729018,
-              "size_mb": 22.63
-            },
-            "arm": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.76-arm64.fpk",
-              "sha256": "b3fb004bf68dab33344bc5c094b91039510c777ede41e1f3da9ad4f1f201d8f6",
-              "size": 23313487,
               "size_mb": 22.23
             }
           }
