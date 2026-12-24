@@ -1,27 +1,27 @@
 {
-  "version": "1.0.82",
+  "version": "1.0.83",
   "published_at": "2026-12-24",
-  "notes": "1.0.82：新增：联网加速「端口设置」——HTTP / SOCKS5 端口可改（控制端口不开放），内核热切不重启、失败回滚；「订阅详情」——点订阅卡展开节点卡片墙，连不上的节点标红；「多订阅来源标注」——节点名旁标出来自哪条订阅。调整：空间分析并入「系统清理」成为第二个页签，菜单少一项；「怎么用」拆成独立页签、容器清单按已配/没配分组。修复：连接页整页报错（内核端口字段返回字符串）；同名订阅节点串号；单订阅时 [VIP] 等标记被误剥且搜不到；4 个地区缩写显示成「··」；停机时仍显示死地址、无订阅时无推荐入口、内核没装时开关仍可点等边界问题；页签可键盘切换。",
+  "notes": "1.0.83：大屏改版升级——右上「系统正在做什么」改透明无框整列滚动（自下而上、顶部渐隐、悬停暂停、点击展开、过期自动收起）；顶栏异常从左至右滚动播报并带提醒音开关；左上改「谁在连我」实时 IP 连接流（国旗、地区、软件、端口、进/出声、速率，原左下「谁在连+来源地区」并入）；「硬件与存储」改柱体版式并并入底栏同一条面板；「已处理」标记真正生效，另修入向弧线提示方向、CPU 卡走势图张冠李戴、跑马灯跳字回弹、进程行堆积、地图点选与提示卡、清理 4 个无用轮询等。内网穿透：cloudflared 起不来时不再被 systemd 无限重启（10 分钟最多 4 次，随后按 5/10/20/30 分钟自动再试），面板直接显示「起不来 / 异常退出」与原因，升级后自动刷新旧单元模板。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.82-x86_64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.82-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.82-x86_64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.82-x86_64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.83-x86_64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.83-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.83-x86_64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.83-x86_64.fpk"
       ],
-      "size": 23933845,
-      "sha256": "2a10605522dea8809da309097a369684abc911f8c5d2755e422484faea6a4e6a"
+      "size": 23954941,
+      "sha256": "065e6696816ff13980246a2df2895b2478121fdd9faf7947f75a8732539c54b4"
     },
     "arm64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.82-arm64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.82-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.82-arm64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.82-arm64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.83-arm64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.83-arm64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.0.83-arm64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.83-arm64.fpk"
       ],
-      "size": 23509892,
-      "sha256": "1318ce98cf1e8616c993ebc48cb5ad17b160104b94124eb2cf2d8b79df018e98"
+      "size": 23531639,
+      "sha256": "1b18d67a6ec5cf39d82407dfe07c3691c2f18a38064794636e5f4f5f18189737"
     }
   },
   "docker_mirrors": [
