@@ -11,7 +11,7 @@
   "apps": {
     "cowbutler": {
       "display_name": "牛管家",
-      "version": "1.0.82",
+      "version": "1.0.83",
       "platform": [
         "arm",
         "x86"
@@ -33,6 +33,24 @@
       "first_release_at": "2026-12-22T00:00:00+08:00",
       "updated_at": "2026-12-24T00:00:00+08:00",
       "releases": {
+        "1.0.83": {
+          "changelog": "1.0.83：大屏改版升级——右上「系统正在做什么」改透明无框整列滚动（自下而上、顶部渐隐、悬停暂停、点击展开、过期自动收起）；顶栏异常从左至右滚动播报并带提醒音开关；左上改「谁在连我」实时 IP 连接流（国旗、地区、软件、端口、进/出声、速率，原左下「谁在连+来源地区」并入）；「硬件与存储」改柱体版式并并入底栏同一条面板；「已处理」标记真正生效，另修入向弧线提示方向、CPU 卡走势图张冠李戴、跑马灯跳字回弹、进程行堆积、地图点选与提示卡、清理 4 个无用轮询等。内网穿透：cloudflared 起不来时不再被 systemd 无限重启（10 分钟最多 4 次，随后按 5/10/20/30 分钟自动再试），面板直接显示「起不来 / 异常退出」与原因，升级后自动刷新旧单元模板。",
+          "updated_at": "2026-12-24T00:00:00+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.83-x86_64.fpk",
+              "sha256": "065e6696816ff13980246a2df2895b2478121fdd9faf7947f75a8732539c54b4",
+              "size": 23954941,
+              "size_mb": 22.85
+            },
+            "arm": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.83-arm64.fpk",
+              "sha256": "1b18d67a6ec5cf39d82407dfe07c3691c2f18a38064794636e5f4f5f18189737",
+              "size": 23531639,
+              "size_mb": 22.44
+            }
+          }
+        },
         "1.0.82": {
           "changelog": "1.0.82：新增：联网加速「端口设置」——HTTP / SOCKS5 端口可改（控制端口不开放），内核热切不重启、失败回滚；「订阅详情」——点订阅卡展开节点卡片墙，连不上的节点标红；「多订阅来源标注」——节点名旁标出来自哪条订阅。调整：空间分析并入「系统清理」成为第二个页签，菜单少一项；「怎么用」拆成独立页签、容器清单按已配/没配分组。修复：连接页整页报错（内核端口字段返回字符串）；同名订阅节点串号；单订阅时 [VIP] 等标记被误剥且搜不到；4 个地区缩写显示成「··」；停机时仍显示死地址、无订阅时无推荐入口、内核没装时开关仍可点等边界问题；页签可键盘切换。",
           "updated_at": "2026-12-24T00:00:00+08:00",
@@ -66,24 +84,6 @@
               "sha256": "3c2c640210a8975ee877d8ca1fd097e21cd40669a7528db6bb435568194cbf4c",
               "size": 23317277,
               "size_mb": 22.24
-            }
-          }
-        },
-        "1.0.77": {
-          "changelog": "1.0.77：修复：内网穿透 FRP 状态误报：frpc 0.61 重连成功后日志写的是「login to server success」，程序只认旧版的「succeed」，导致一次断线后一直显示未连接、错误信息还卡在旧的 connection refused；现在两种写法都认，「start proxy success」也算已连上，最后一条相关日志说了算，重连成功后自动清掉旧报错（frps 重启或网络闪断后状态自己恢复，不用再清日志重启服务）。",
-          "updated_at": "2026-12-22T00:00:00+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.77-x86_64.fpk",
-              "sha256": "4327c177f87ddc69572d0ae7609317740bc45161806c9f52c1a9311219fac6c1",
-              "size": 23729829,
-              "size_mb": 22.63
-            },
-            "arm": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.77-arm64.fpk",
-              "sha256": "b7e5214e7f2a1b162e4c2846979b246f6cdda2d40ee9e71fad1ed832475a709c",
-              "size": 23313587,
-              "size_mb": 22.23
             }
           }
         }
