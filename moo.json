@@ -6,12 +6,12 @@
     "distributor": "依修",
     "homepage": "https://github.com/sinoquan/FnDepot",
     "description": "专为飞牛 fnOS 打造的系统管家：一键体检、垃圾与残留清理、硬盘 SMART 与存储空间、安全巡检、流量统计、Docker 与应用治理。打开即用，不登录、不上传，数据全部留在本机。",
-    "updated_at": "2026-12-27T00:00:00+08:00"
+    "updated_at": "2026-12-28T00:00:00+08:00"
   },
   "apps": {
     "cowbutler": {
       "display_name": "牛管家",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "platform": [
         "arm",
         "x86"
@@ -30,9 +30,27 @@
       "bug_report_url": "https://github.com/sinoquan/FnDepot/issues",
       "author": "依修",
       "distributor": "依修",
-      "first_release_at": "2026-12-26T00:00:00+08:00",
-      "updated_at": "2026-12-27T00:00:00+08:00",
+      "first_release_at": "2026-12-27T00:00:00+08:00",
+      "updated_at": "2026-12-28T00:00:00+08:00",
       "releases": {
+        "1.1.5": {
+          "changelog": "1.1.5：修复解析优化不顶用（重新优选时把仍可用的 hosts 条目误删、自检只看 TCP 放过 TLS 失效 IP，现保留有效条目并按 TLS 复测；页面注明仅对 NAS 本机生效，Docker 容器与手机电脑不读 hosts，可导出给路由器）。同时优化：连通性延迟改为 TCP 建连口径（≈ ping，与 Windows ping 一致）；网卡流量归零告警只报真正传过数据的网卡，未用无线/空闲网卡不报、同一轮空闲只报一次；测速显示单位默认改为 MB/s。",
+          "updated_at": "2026-12-28T00:00:00+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.5-x86_64.fpk",
+              "sha256": "dec7216f4ff6e49e0c2c7fdfc772ec1184fd4c8cf763b865de457b63fc4f9790",
+              "size": 26374473,
+              "size_mb": 25.15
+            },
+            "arm": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.5-arm64.fpk",
+              "sha256": "e99337690bc7a3f269eb319d2784dc218c45175858f1bfd11dac0086253a67f7",
+              "size": 25946958,
+              "size_mb": 24.74
+            }
+          }
+        },
         "1.1.4": {
           "changelog": "1.1.4：修复「公网直连」页面脚本报错（用户反馈）。当域名下存在未签发且有失败原因的证书时，打开「远程访问 → 公网直连」会弹出「页面脚本出错：this.shortLine is not a function」，整页无法正常显示。原因是证书状态胶囊误调用了不存在的组件方法；已改为调用模块级 shortLine 并按 60 字截断失败原因，页面恢复正常显示「未签证书」胶囊。",
           "updated_at": "2026-12-27T00:00:00+08:00",
@@ -65,24 +83,6 @@
               "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.3-arm64.fpk",
               "sha256": "e7bf6fbb987afbf594eca118365551d9e8da770bccdbbf079ca3eac580a2298d",
               "size": 25945642,
-              "size_mb": 24.74
-            }
-          }
-        },
-        "1.1.2": {
-          "changelog": "1.1.2：流量统计全新重构，并带来 12 项界面与交互优化。\n一、流量统计重构：「流量概览」「用户与限额」两个页签——主卡汇总总流量、此刻实时速率、下载/上传环比与外网/内网占比，流量解读条默认收起；左侧放大的流量趋势与右侧「谁在占用流量」Top5 排行并排，排行可切 7 个维度并带识别覆盖率提示，趋势周期随时间范围自动联动；拆分明细、网卡明细、统计分析、报表导出统一收进「更多分析」；NAS 用户与网页端/App 设备额度进度、超限状态更直观，并修复轮询与边界问题。\n二、联网加速：修复页面闪烁；状态文字并入页头，临时直连改为开关胶囊，重启内核/刷新改成图标按钮；「自动选择」改用 url-test 并排除假节点，确保跳到最快节点。\n三、安全与网络：威胁防护安全总览重构对齐；来源 IP 增加国旗与程序图标并移到每日趋势下方；网络连接页刷新按钮切换页签不再闪烁；经代理的连接移到出口策略下方。\n四、其他：通知中心切换页签不再上下跳动；Docker 引擎卡改为 2×2 信息块并修复套接字权限识别；社区应用「仅看已安装/可更新」并入类型分段；修复证书叠行；精简内网穿透顶部与底部重复入口；WebTunnel 更新后正确识别新版本；域名解析「基础知识」默认收起；流量消耗页排布重做，清理旧版式样式并让拆分页签支持键盘聚焦。",
-          "updated_at": "2026-12-26T00:00:00+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.2-x86_64.fpk",
-              "sha256": "51ca60967efdc9be074f3705fb00029ee12b13c5c4f891580b48f10f75c98c74",
-              "size": 26373790,
-              "size_mb": 25.15
-            },
-            "arm": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.2-arm64.fpk",
-              "sha256": "7a04b1ae02c15d63d8a0a5ce62352c376afd3b286e0f62aa532e5ffd140894cd",
-              "size": 25945411,
               "size_mb": 24.74
             }
           }
