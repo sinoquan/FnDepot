@@ -1,27 +1,27 @@
 {
-  "version": "1.1.4",
-  "published_at": "2026-12-27",
-  "notes": "1.1.4：修复「公网直连」页面脚本报错（用户反馈）。当域名下存在未签发且有失败原因的证书时，打开「远程访问 → 公网直连」会弹出「页面脚本出错：this.shortLine is not a function」，整页无法正常显示。原因是证书状态胶囊误调用了不存在的组件方法；已改为调用模块级 shortLine 并按 60 字截断失败原因，页面恢复正常显示「未签证书」胶囊。",
+  "version": "1.1.5",
+  "published_at": "2026-12-28",
+  "notes": "1.1.5：修复解析优化不顶用（重新优选时把仍可用的 hosts 条目误删、自检只看 TCP 放过 TLS 失效 IP，现保留有效条目并按 TLS 复测；页面注明仅对 NAS 本机生效，Docker 容器与手机电脑不读 hosts，可导出给路由器）。同时优化：连通性延迟改为 TCP 建连口径（≈ ping，与 Windows ping 一致）；网卡流量归零告警只报真正传过数据的网卡，未用无线/空闲网卡不报、同一轮空闲只报一次；测速显示单位默认改为 MB/s。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.4-x86_64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.4-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.1.4-x86_64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.4-x86_64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.5-x86_64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.5-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.1.5-x86_64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.5-x86_64.fpk"
       ],
-      "size": 26374277,
-      "sha256": "d434b892ef5d999601ab8b8284bdf7d346ffad8e6634253f5e8330607b8203c4"
+      "size": 26374473,
+      "sha256": "dec7216f4ff6e49e0c2c7fdfc772ec1184fd4c8cf763b865de457b63fc4f9790"
     },
     "arm64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.4-arm64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.4-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.1.4-arm64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.4-arm64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.5-arm64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.5-arm64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.1.5-arm64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.5-arm64.fpk"
       ],
-      "size": 25945689,
-      "sha256": "ac352511f30ccf70bddab45b66c3847aac5ab3659faa61b2a9b70e06179085b6"
+      "size": 25946958,
+      "sha256": "e99337690bc7a3f269eb319d2784dc218c45175858f1bfd11dac0086253a67f7"
     }
   },
   "docker_mirrors": [
