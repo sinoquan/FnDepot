@@ -928,9 +928,25 @@
               "size": 25945689
             }
           }
+        },
+        "1.1.5": {
+          "changelog": "1.1.5：修复解析优化不顶用（重新优选时把仍可用的 hosts 条目误删、自检只看 TCP 放过 TLS 失效 IP，现保留有效条目并按 TLS 复测；页面注明仅对 NAS 本机生效，Docker 容器与手机电脑不读 hosts，可导出给路由器）。同时优化：连通性延迟改为 TCP 建连口径（≈ ping，与 Windows ping 一致）；网卡流量归零告警只报真正传过数据的网卡，未用无线/空闲网卡不报、同一轮空闲只报一次；测速显示单位默认改为 MB/s。",
+          "updated_at": "2026-12-28T00:56:11+0800",
+          "packages": {
+            "x86": {
+              "download_url": "cowbutler/fpk/cowbutler-1.1.5-x86_64.fpk",
+              "sha256": "dec7216f4ff6e49e0c2c7fdfc772ec1184fd4c8cf763b865de457b63fc4f9790",
+              "size": 26374473
+            },
+            "arm": {
+              "download_url": "cowbutler/fpk/cowbutler-1.1.5-arm64.fpk",
+              "sha256": "e99337690bc7a3f269eb319d2784dc218c45175858f1bfd11dac0086253a67f7",
+              "size": 25946958
+            }
+          }
         }
       },
-      "version": "1.1.4"
+      "version": "1.1.5"
     }
   }
 }
