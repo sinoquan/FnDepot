@@ -6,12 +6,12 @@
     "distributor": "依修",
     "homepage": "https://github.com/sinoquan/FnDepot",
     "description": "专为飞牛 fnOS 打造的系统管家：一键体检、垃圾与残留清理、硬盘 SMART 与存储空间、安全巡检、流量统计、Docker 与应用治理。打开即用，不登录、不上传，数据全部留在本机。",
-    "updated_at": "2026-12-26T00:00:00+08:00"
+    "updated_at": "2026-12-27T00:00:00+08:00"
   },
   "apps": {
     "cowbutler": {
       "display_name": "牛管家",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "platform": [
         "arm",
         "x86"
@@ -30,9 +30,27 @@
       "bug_report_url": "https://github.com/sinoquan/FnDepot/issues",
       "author": "依修",
       "distributor": "依修",
-      "first_release_at": "2026-12-24T00:00:00+08:00",
-      "updated_at": "2026-12-26T00:00:00+08:00",
+      "first_release_at": "2026-12-26T00:00:00+08:00",
+      "updated_at": "2026-12-27T00:00:00+08:00",
       "releases": {
+        "1.1.3": {
+          "changelog": "1.1.3：修复 Docker 镜像更新失败（用户反馈 openchamber 一直更新不下来）。现象是「新建容器失败：No such container: …」；原因是旧容器配置里带着 VolumesFrom 依赖，而来源容器已被删除或重建，Docker 建新容器时找不到它就直接失败。现在重建前会把旧容器实际挂载的卷和目录转成显式挂载并清掉这个依赖，数据原样保留，来源容器以后变化也不影响更新。",
+          "updated_at": "2026-12-27T00:00:00+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.3-x86_64.fpk",
+              "sha256": "033fe9d63da8279d4fa328fdc7bdb66dfac75f2c56a2360b9ce43f0aa80e3d4e",
+              "size": 26374241,
+              "size_mb": 25.15
+            },
+            "arm": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.3-arm64.fpk",
+              "sha256": "e7bf6fbb987afbf594eca118365551d9e8da770bccdbbf079ca3eac580a2298d",
+              "size": 25945642,
+              "size_mb": 24.74
+            }
+          }
+        },
         "1.1.2": {
           "changelog": "1.1.2：流量统计全新重构，并带来 12 项界面与交互优化。\n一、流量统计重构：「流量概览」「用户与限额」两个页签——主卡汇总总流量、此刻实时速率、下载/上传环比与外网/内网占比，流量解读条默认收起；左侧放大的流量趋势与右侧「谁在占用流量」Top5 排行并排，排行可切 7 个维度并带识别覆盖率提示，趋势周期随时间范围自动联动；拆分明细、网卡明细、统计分析、报表导出统一收进「更多分析」；NAS 用户与网页端/App 设备额度进度、超限状态更直观，并修复轮询与边界问题。\n二、联网加速：修复页面闪烁；状态文字并入页头，临时直连改为开关胶囊，重启内核/刷新改成图标按钮；「自动选择」改用 url-test 并排除假节点，确保跳到最快节点。\n三、安全与网络：威胁防护安全总览重构对齐；来源 IP 增加国旗与程序图标并移到每日趋势下方；网络连接页刷新按钮切换页签不再闪烁；经代理的连接移到出口策略下方。\n四、其他：通知中心切换页签不再上下跳动；Docker 引擎卡改为 2×2 信息块并修复套接字权限识别；社区应用「仅看已安装/可更新」并入类型分段；修复证书叠行；精简内网穿透顶部与底部重复入口；WebTunnel 更新后正确识别新版本；域名解析「基础知识」默认收起；流量消耗页排布重做，清理旧版式样式并让拆分页签支持键盘聚焦。",
           "updated_at": "2026-12-26T00:00:00+08:00",
@@ -66,24 +84,6 @@
               "sha256": "48b2f48ae8cf0e8799d35a91b2d0d4166aadf5e8a710b0ff8c8268f1ce970869",
               "size": 25948874,
               "size_mb": 24.75
-            }
-          }
-        },
-        "1.0.83": {
-          "changelog": "1.0.83：大屏改版升级——右上「系统正在做什么」改透明无框整列滚动（自下而上、顶部渐隐、悬停暂停、点击展开、过期自动收起）；顶栏异常从左至右滚动播报并带提醒音开关；左上改「谁在连我」实时 IP 连接流（国旗、地区、软件、端口、进/出声、速率，原左下「谁在连+来源地区」并入）；「硬件与存储」改柱体版式并并入底栏同一条面板；「已处理」标记真正生效，另修入向弧线提示方向、CPU 卡走势图张冠李戴、跑马灯跳字回弹、进程行堆积、地图点选与提示卡、清理 4 个无用轮询等。内网穿透：cloudflared 起不来时不再被 systemd 无限重启（10 分钟最多 4 次，随后按 5/10/20/30 分钟自动再试），面板直接显示「起不来 / 异常退出」与原因，升级后自动刷新旧单元模板。",
-          "updated_at": "2026-12-24T00:00:00+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.83-x86_64.fpk",
-              "sha256": "065e6696816ff13980246a2df2895b2478121fdd9faf7947f75a8732539c54b4",
-              "size": 23954941,
-              "size_mb": 22.85
-            },
-            "arm": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.0.83-arm64.fpk",
-              "sha256": "1b18d67a6ec5cf39d82407dfe07c3691c2f18a38064794636e5f4f5f18189737",
-              "size": 23531639,
-              "size_mb": 22.44
             }
           }
         }
