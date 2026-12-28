@@ -11,7 +11,7 @@
   "apps": {
     "cowbutler": {
       "display_name": "牛管家",
-      "version": "1.1.6",
+      "version": "1.1.7",
       "platform": [
         "arm",
         "x86"
@@ -30,9 +30,27 @@
       "bug_report_url": "https://github.com/sinoquan/FnDepot/issues",
       "author": "依修",
       "distributor": "依修",
-      "first_release_at": "2026-12-27T00:00:00+08:00",
+      "first_release_at": "2026-12-28T00:00:00+08:00",
       "updated_at": "2026-12-28T00:00:00+08:00",
       "releases": {
+        "1.1.7": {
+          "changelog": "1.1.7：修复旧 SSH 失败记录被反复当成新攻击（用户反馈）。此前读取 lastb 只看最近 300 行、不核对时间，几天前的失败记录会一直被算成正在攻击：威胁列表的 last_seen / hits 不断刷新，临时封禁每小时解封后又被重新封禁并再次提示，旧事件被反复合并刷新。现在只统计最近 24 小时内的真实失败记录（lastb 带时间条件并按时间戳二次核对），自动封禁与威胁记录同口径；不再属于近 24 小时失败来源的旧 SSH 威胁记录会自动清理；同一批失败被重复采集时不再累加 hits，last_seen 记真实最近失败时间；auth.log 兜底统计也按时间过滤。同版还包含四项界面修正：Docker 镜像搜索框聚焦去掉双层边框；「Docker 引擎」卡从设置页移到概览页底部四列重排；社区应用顶部状态并入标题行、已安装并入类型分段不再单独占一行、筛选精简为 8 组；各页面大标题加上与左侧菜单一致的图标；首页「系统与网络详情」默认展开。",
+          "updated_at": "2026-12-28T00:00:00+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.7-x86_64.fpk",
+              "sha256": "18b57524a388b3b0a1bada0abf90fbeda9082b6bbaaa93d619f3ba94c65333a5",
+              "size": 26380272,
+              "size_mb": 25.16
+            },
+            "arm": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.7-arm64.fpk",
+              "sha256": "cf2c6effe09a7d190651df7e5224aac8d1ea440f0e3667fd424af9f529f6eb95",
+              "size": 25953517,
+              "size_mb": 24.75
+            }
+          }
+        },
         "1.1.6": {
           "changelog": "1.1.6：修复自动补下载的外网上传统计严重偏低（用户反馈）。原因一是外网连入的入站连接（反代、WebDAV、SSH 回传 NAS 文件）被整体排除，二是用检查时的瞬时速率乘 30 分钟间隔去估算今日上传，漏算且受检查时机影响。现在改为直接取流量统计的今日外网累计上传值（流量统计关闭时退回速率采样，同样已计入入站连接的上传），目标值按累计上传 × 倍率计算，页面去掉「估算」字样并更新口径说明。",
           "updated_at": "2026-12-28T00:00:00+08:00",
@@ -65,24 +83,6 @@
               "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.5-arm64.fpk",
               "sha256": "e99337690bc7a3f269eb319d2784dc218c45175858f1bfd11dac0086253a67f7",
               "size": 25946958,
-              "size_mb": 24.74
-            }
-          }
-        },
-        "1.1.4": {
-          "changelog": "1.1.4：修复「公网直连」页面脚本报错（用户反馈）。当域名下存在未签发且有失败原因的证书时，打开「远程访问 → 公网直连」会弹出「页面脚本出错：this.shortLine is not a function」，整页无法正常显示。原因是证书状态胶囊误调用了不存在的组件方法；已改为调用模块级 shortLine 并按 60 字截断失败原因，页面恢复正常显示「未签证书」胶囊。",
-          "updated_at": "2026-12-27T00:00:00+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.4-x86_64.fpk",
-              "sha256": "d434b892ef5d999601ab8b8284bdf7d346ffad8e6634253f5e8330607b8203c4",
-              "size": 26374277,
-              "size_mb": 25.15
-            },
-            "arm": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.4-arm64.fpk",
-              "sha256": "ac352511f30ccf70bddab45b66c3847aac5ab3659faa61b2a9b70e06179085b6",
-              "size": 25945689,
               "size_mb": 24.74
             }
           }
