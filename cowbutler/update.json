@@ -1,27 +1,27 @@
 {
-  "version": "1.1.7",
-  "published_at": "2026-12-28",
-  "notes": "1.1.7：修复旧 SSH 失败记录被反复当成新攻击（用户反馈）。此前读取 lastb 只看最近 300 行、不核对时间，几天前的失败记录会一直被算成正在攻击：威胁列表的 last_seen / hits 不断刷新，临时封禁每小时解封后又被重新封禁并再次提示，旧事件被反复合并刷新。现在只统计最近 24 小时内的真实失败记录（lastb 带时间条件并按时间戳二次核对），自动封禁与威胁记录同口径；不再属于近 24 小时失败来源的旧 SSH 威胁记录会自动清理；同一批失败被重复采集时不再累加 hits，last_seen 记真实最近失败时间；auth.log 兜底统计也按时间过滤。同版还包含四项界面修正：Docker 镜像搜索框聚焦去掉双层边框；「Docker 引擎」卡从设置页移到概览页底部四列重排；社区应用顶部状态并入标题行、已安装并入类型分段不再单独占一行、筛选精简为 8 组；各页面大标题加上与左侧菜单一致的图标；首页「系统与网络详情」默认展开。",
+  "version": "1.1.8",
+  "published_at": "2026-12-29",
+  "notes": "1.1.8：首页「此刻」全新改版为 7 张实时模块卡——CPU、GPU、内存、温度、网络、存储、硬盘写入，改为每秒刷新：CPU 按核心数自动切换逐核横条 / 微柱阵列 / 热力方格；GPU 显示真实使用率（Intel 核显走 intel_gpu_top，NVIDIA 走 nvidia-smi，AMD 走 sysfs）；内存、存储环形占比；温度含主板与硬盘最高温；网络显示上下行大字速率与双曲线；硬盘写入逐盘显示实时写入 / 读取与今日累计，超过 5 块盘时列表内滚动，悬停显示中文品牌与存储空间。新增硬盘异常写入告警（设置 → 通知 → 自动告警）：单盘持续 5 分钟写入超过 200 MB/s 默认开启，单盘单日写入超过 1 TB 可按需开启。修复公网直连出口 IP 不准：IPv4 优先用 UDP STUN 获取真实出口地址（绕过只代理 TCP 的透明代理），IPv6 必须由外网实测确认，不再误显示代理 IP 或网卡本地地址。同期调整：各页面大标题与首页模块标题加图标，Docker 换官方鲸鱼图标，内存插槽明细入口并入插槽行，「此刻」去掉标题行与圆环说明文字；全站「硬盘与存储」更名为「硬盘存储」。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.7-x86_64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.7-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.1.7-x86_64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.7-x86_64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.8-x86_64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.8-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.1.8-x86_64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.8-x86_64.fpk"
       ],
-      "size": 26380272,
-      "sha256": "18b57524a388b3b0a1bada0abf90fbeda9082b6bbaaa93d619f3ba94c65333a5"
+      "size": 26404080,
+      "sha256": "150fc61fdc8bc31b3e1a304d839ef0c917e5f52ca1adf9ae1d6b3a14905f83c2"
     },
     "arm64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.7-arm64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.7-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.1.7-arm64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.7-arm64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.8-arm64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.8-arm64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.1.8-arm64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.8-arm64.fpk"
       ],
-      "size": 25953517,
-      "sha256": "cf2c6effe09a7d190651df7e5224aac8d1ea440f0e3667fd424af9f529f6eb95"
+      "size": 25975098,
+      "sha256": "1d6d2dd81c6ff2a58ec87f9a965387d677cab0336776d949b15fb5759e3d7c86"
     }
   },
   "docker_mirrors": [
