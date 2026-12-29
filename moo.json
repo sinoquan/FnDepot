@@ -11,7 +11,7 @@
   "apps": {
     "cowbutler": {
       "display_name": "牛管家",
-      "version": "1.1.8",
+      "version": "1.1.9",
       "platform": [
         "arm",
         "x86"
@@ -33,6 +33,24 @@
       "first_release_at": "2026-12-28T00:00:00+08:00",
       "updated_at": "2026-12-29T00:00:00+08:00",
       "releases": {
+        "1.1.9": {
+          "changelog": "1.1.9：新增 8 款可切换皮肤 + 手机端触控与间距优化\n皮肤：设置 → 通用 → 外观 新增 8 款皮肤——经典蓝（默认，保留原品牌蓝）、石墨、晴窗、纸页、星港、软陶、松间、琥珀，每款含浅色 / 深色两套，首页与全站同步换肤；皮肤卡带浅深双缩略图，支持方向键切换，手机端为紧凑横排；侧栏底部调色板按钮可直达。\n手机端：分段与工具按钮放大到 30–32px，行内文字链接与小按钮透明热区扩到约 30–40px；全站模块间距统一 16px（首页分区 20px），浅色皮肤卡片加 1px 细描边，不再贴卡；修正多款皮肤的三级文字与徽标对比度。\n升级方式：应用中心 → 牛管家 → 更新，或从发布页下载 fpk 手动安装，数据不受影响。",
+          "updated_at": "2026-12-29T00:00:00+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.9-x86_64.fpk",
+              "sha256": "b37b6afdc5aba06e81275977a447abe1e00f92d4ef3cab1905442becc8eec7b9",
+              "size": 26420762,
+              "size_mb": 25.2
+            },
+            "arm": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.9-arm64.fpk",
+              "sha256": "942d38dfe528b4f8d839ed5898ff70123c027ae146f887909763c788aab325b0",
+              "size": 25988742,
+              "size_mb": 24.78
+            }
+          }
+        },
         "1.1.8": {
           "changelog": "1.1.8：首页「此刻」全新改版为 7 张实时模块卡——CPU、GPU、内存、温度、网络、存储、硬盘写入，改为每秒刷新：CPU 按核心数自动切换逐核横条 / 微柱阵列 / 热力方格；GPU 显示真实使用率（Intel 核显走 intel_gpu_top，NVIDIA 走 nvidia-smi，AMD 走 sysfs）；内存、存储环形占比；温度含主板与硬盘最高温；网络显示上下行大字速率与双曲线；硬盘写入逐盘显示实时写入 / 读取与今日累计，超过 5 块盘时列表内滚动，悬停显示中文品牌与存储空间。新增硬盘异常写入告警（设置 → 通知 → 自动告警）：单盘持续 5 分钟写入超过 200 MB/s 默认开启，单盘单日写入超过 1 TB 可按需开启。修复公网直连出口 IP 不准：IPv4 优先用 UDP STUN 获取真实出口地址（绕过只代理 TCP 的透明代理），IPv6 必须由外网实测确认，不再误显示代理 IP 或网卡本地地址。同期调整：各页面大标题与首页模块标题加图标，Docker 换官方鲸鱼图标，内存插槽明细入口并入插槽行，「此刻」去掉标题行与圆环说明文字；全站「硬盘与存储」更名为「硬盘存储」。",
           "updated_at": "2026-12-29T00:00:00+08:00",
@@ -65,24 +83,6 @@
               "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.7-arm64.fpk",
               "sha256": "cf2c6effe09a7d190651df7e5224aac8d1ea440f0e3667fd424af9f529f6eb95",
               "size": 25953517,
-              "size_mb": 24.75
-            }
-          }
-        },
-        "1.1.6": {
-          "changelog": "1.1.6：修复自动补下载的外网上传统计严重偏低（用户反馈）。原因一是外网连入的入站连接（反代、WebDAV、SSH 回传 NAS 文件）被整体排除，二是用检查时的瞬时速率乘 30 分钟间隔去估算今日上传，漏算且受检查时机影响。现在改为直接取流量统计的今日外网累计上传值（流量统计关闭时退回速率采样，同样已计入入站连接的上传），目标值按累计上传 × 倍率计算，页面去掉「估算」字样并更新口径说明。",
-          "updated_at": "2026-12-28T00:00:00+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.6-x86_64.fpk",
-              "sha256": "662caeff9c363ace22795092309144fe7df5ad01fd20dbbc1288a9cec71390d6",
-              "size": 26374933,
-              "size_mb": 25.15
-            },
-            "arm": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.6-arm64.fpk",
-              "sha256": "a5a51a52cc6e6066e89fdbff100b6f4ea40a7ee815dd160827466d3e382d90bb",
-              "size": 25948138,
               "size_mb": 24.75
             }
           }
