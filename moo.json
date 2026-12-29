@@ -6,12 +6,12 @@
     "distributor": "依修",
     "homepage": "https://github.com/sinoquan/FnDepot",
     "description": "专为飞牛 fnOS 打造的系统管家：一键体检、垃圾与残留清理、硬盘 SMART 与存储空间、安全巡检、流量统计、Docker 与应用治理。打开即用，不登录、不上传，数据全部留在本机。",
-    "updated_at": "2026-12-28T00:00:00+08:00"
+    "updated_at": "2026-12-29T00:00:00+08:00"
   },
   "apps": {
     "cowbutler": {
       "display_name": "牛管家",
-      "version": "1.1.7",
+      "version": "1.1.8",
       "platform": [
         "arm",
         "x86"
@@ -31,8 +31,26 @@
       "author": "依修",
       "distributor": "依修",
       "first_release_at": "2026-12-28T00:00:00+08:00",
-      "updated_at": "2026-12-28T00:00:00+08:00",
+      "updated_at": "2026-12-29T00:00:00+08:00",
       "releases": {
+        "1.1.8": {
+          "changelog": "1.1.8：首页「此刻」全新改版为 7 张实时模块卡——CPU、GPU、内存、温度、网络、存储、硬盘写入，改为每秒刷新：CPU 按核心数自动切换逐核横条 / 微柱阵列 / 热力方格；GPU 显示真实使用率（Intel 核显走 intel_gpu_top，NVIDIA 走 nvidia-smi，AMD 走 sysfs）；内存、存储环形占比；温度含主板与硬盘最高温；网络显示上下行大字速率与双曲线；硬盘写入逐盘显示实时写入 / 读取与今日累计，超过 5 块盘时列表内滚动，悬停显示中文品牌与存储空间。新增硬盘异常写入告警（设置 → 通知 → 自动告警）：单盘持续 5 分钟写入超过 200 MB/s 默认开启，单盘单日写入超过 1 TB 可按需开启。修复公网直连出口 IP 不准：IPv4 优先用 UDP STUN 获取真实出口地址（绕过只代理 TCP 的透明代理），IPv6 必须由外网实测确认，不再误显示代理 IP 或网卡本地地址。同期调整：各页面大标题与首页模块标题加图标，Docker 换官方鲸鱼图标，内存插槽明细入口并入插槽行，「此刻」去掉标题行与圆环说明文字；全站「硬盘与存储」更名为「硬盘存储」。",
+          "updated_at": "2026-12-29T00:00:00+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.8-x86_64.fpk",
+              "sha256": "150fc61fdc8bc31b3e1a304d839ef0c917e5f52ca1adf9ae1d6b3a14905f83c2",
+              "size": 26404080,
+              "size_mb": 25.18
+            },
+            "arm": {
+              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.8-arm64.fpk",
+              "sha256": "1d6d2dd81c6ff2a58ec87f9a965387d677cab0336776d949b15fb5759e3d7c86",
+              "size": 25975098,
+              "size_mb": 24.77
+            }
+          }
+        },
         "1.1.7": {
           "changelog": "1.1.7：修复旧 SSH 失败记录被反复当成新攻击（用户反馈）。此前读取 lastb 只看最近 300 行、不核对时间，几天前的失败记录会一直被算成正在攻击：威胁列表的 last_seen / hits 不断刷新，临时封禁每小时解封后又被重新封禁并再次提示，旧事件被反复合并刷新。现在只统计最近 24 小时内的真实失败记录（lastb 带时间条件并按时间戳二次核对），自动封禁与威胁记录同口径；不再属于近 24 小时失败来源的旧 SSH 威胁记录会自动清理；同一批失败被重复采集时不再累加 hits，last_seen 记真实最近失败时间；auth.log 兜底统计也按时间过滤。同版还包含四项界面修正：Docker 镜像搜索框聚焦去掉双层边框；「Docker 引擎」卡从设置页移到概览页底部四列重排；社区应用顶部状态并入标题行、已安装并入类型分段不再单独占一行、筛选精简为 8 组；各页面大标题加上与左侧菜单一致的图标；首页「系统与网络详情」默认展开。",
           "updated_at": "2026-12-28T00:00:00+08:00",
@@ -66,24 +84,6 @@
               "sha256": "a5a51a52cc6e6066e89fdbff100b6f4ea40a7ee815dd160827466d3e382d90bb",
               "size": 25948138,
               "size_mb": 24.75
-            }
-          }
-        },
-        "1.1.5": {
-          "changelog": "1.1.5：修复解析优化不顶用（重新优选时把仍可用的 hosts 条目误删、自检只看 TCP 放过 TLS 失效 IP，现保留有效条目并按 TLS 复测；页面注明仅对 NAS 本机生效，Docker 容器与手机电脑不读 hosts，可导出给路由器）。同时优化：连通性延迟改为 TCP 建连口径（≈ ping，与 Windows ping 一致）；网卡流量归零告警只报真正传过数据的网卡，未用无线/空闲网卡不报、同一轮空闲只报一次；测速显示单位默认改为 MB/s。",
-          "updated_at": "2026-12-28T00:00:00+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.5-x86_64.fpk",
-              "sha256": "dec7216f4ff6e49e0c2c7fdfc772ec1184fd4c8cf763b865de457b63fc4f9790",
-              "size": 26374473,
-              "size_mb": 25.15
-            },
-            "arm": {
-              "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.5-arm64.fpk",
-              "sha256": "e99337690bc7a3f269eb319d2784dc218c45175858f1bfd11dac0086253a67f7",
-              "size": 25946958,
-              "size_mb": 24.74
             }
           }
         }
