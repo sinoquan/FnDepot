@@ -1,27 +1,27 @@
 {
-  "version": "1.1.9",
-  "published_at": "2026-12-29",
-  "notes": "1.1.9：新增 8 款可切换皮肤 + 手机端触控与间距优化\n皮肤：设置 → 通用 → 外观 新增 8 款皮肤——经典蓝（默认，保留原品牌蓝）、石墨、晴窗、纸页、星港、软陶、松间、琥珀，每款含浅色 / 深色两套，首页与全站同步换肤；皮肤卡带浅深双缩略图，支持方向键切换，手机端为紧凑横排；侧栏底部调色板按钮可直达。\n手机端：分段与工具按钮放大到 30–32px，行内文字链接与小按钮透明热区扩到约 30–40px；全站模块间距统一 16px（首页分区 20px），浅色皮肤卡片加 1px 细描边，不再贴卡；修正多款皮肤的三级文字与徽标对比度。\n升级方式：应用中心 → 牛管家 → 更新，或从发布页下载 fpk 手动安装，数据不受影响。",
+  "version": "1.1.10",
+  "published_at": "2026-12-30",
+  "notes": "1.1.10：Docker 页面改版 + 手机端与全站细节修正\nDocker：容器列表手机与平板（≤900）改卡片式四段对齐，桌面 8 列；自动更新改打勾，胶囊开关改为高频的容器启停；手机顶部引擎按钮合并为「Docker 引擎」下拉，7 个页签收成一行（网络 / 操作记录 / 设置进「更多」）；编排隐藏同名服务标签，操作记录消息默认两行、点开看全，退出码改人话，概览已停止名单可点直达；修复手机镜像源行与网络行错位、状态句被截断、镜像卡大小错位。\n其它：手机底部菜单删除「最近访问」与看护 tab 红点；首页主按钮「重新体检」改「体检」；系统清理大文件目录最多两行。\n升级方式：应用中心 → 牛管家 → 更新，或从发布页下载 fpk 手动安装，数据不受影响。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.9-x86_64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.9-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.1.9-x86_64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.9-x86_64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.10-x86_64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.10-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.1.10-x86_64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.10-x86_64.fpk"
       ],
-      "size": 26420762,
-      "sha256": "b37b6afdc5aba06e81275977a447abe1e00f92d4ef3cab1905442becc8eec7b9"
+      "size": 26425190,
+      "sha256": "e1876be4f4ff4a35a550c3133091f0b5566b27a6bf1634c1dc176599870705ea"
     },
     "arm64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.9-arm64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.9-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.1.9-arm64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.9-arm64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.10-arm64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.10-arm64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.1.10-arm64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.10-arm64.fpk"
       ],
-      "size": 25988742,
-      "sha256": "942d38dfe528b4f8d839ed5898ff70123c027ae146f887909763c788aab325b0"
+      "size": 25995693,
+      "sha256": "b31c84f7abb67075eb5034e56abf19289482812a820dfe1fec2661942343f8c6"
     }
   },
   "docker_mirrors": [
