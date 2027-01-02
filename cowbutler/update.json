@@ -1,27 +1,27 @@
 {
-  "version": "1.1.12",
-  "published_at": "2026-12-31",
-  "notes": "1.1.12：公网直连 IPv6 出口锚定 + 首页 GPU 修复 + 全站文案与按钮统一 + 巡检修复\n公网直连：IPv6 出口地址锚定到同线路稳定地址——外网实测到本机临时或短租地址时，自动换回同一 /64 的稳定地址；实测为外部地址（NAT66 / 代理）则原样保留，不再显示成路由器随机分配的地址。\n首页 GPU：修复 GPU 使用率长期不跳动——intel_gpu_top 帧间逗号导致采样流中断、采样进程被提前回收；改按大括号切帧并锁住采样线程，核显负载下每秒刷新。\n文案与界面：第二轮文案精简（域名解析 / 内网穿透 / 联网加速 / 访问设置 / 通知 / 证书 / 反向代理 / 设置等约 80 处）；威胁防护·实时防护页签重排（去掉重复熔断条与功能说明，保存合并一处，页头副行去重）；全站页头动作按钮统一为 34px / 13px 白胶囊与统一阴影，AI 入口统一「问 AI」（公网直连不再透明文字，通知行内改白胶囊）；带宽测速主按钮固定品牌蓝；访问总览状态压短并移到标题同一行。\n巡检修复：流量消耗自定义节点「添加」此前点了没反应，已补齐前后端接口；浅色皮肤警告橙字加深，对比度 3.6 → 5.0+；设置页 AI 启用说明更正；解析优化开关补无障碍标签。\n升级方式：应用中心 → 牛管家 → 更新，或从发布页下载 fpk 手动安装，数据不受影响。",
+  "version": "1.1.13",
+  "published_at": "2027-01-03",
+  "notes": "1.1.13：公网直连 IPv4 增加路由器 WAN 对照 + 出网隧道诊断 + 域名信息可编辑\n公网直连：公网 IPv4 新增路由器 WAN（UPnP）对照。外网探测值与路由器 WAN 不一致（探测这条路被代理 / VPN 接管）或压根探不到时，改用路由器 WAN 地址，并在公网 IP 旁标「路由器」、下方用橙字说明原因；两者一致时照旧用探测值。\n出网隧道诊断：用 ip route get 看实际走哪块网卡，命中 tun / utun / wg / Meta / mihomo 或源地址落在 fake-ip 段即判为隧道。公网 IP 下会提示「本机出网走 xxx（代理 / VPN 隧道）」；服务商连接被拒或超时的报错后也会带上这句和建议。\n域名解析：域名行 ⋯ 菜单新增「编辑域名信息」，弹窗里按条目列出域名、服务商账号、A / AAAA、TTL、泛解析，逐条保存；不依赖读服务商记录，服务商连不上也能改。\n手机端：公网直连这一页的弹窗底部「取消 / 保存」不再被底部导航栏遮住。\n升级方式：应用中心 → 牛管家 → 更新，或从发布页下载 fpk 手动安装，数据不受影响。",
   "packages": {
     "x86_64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.12-x86_64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.12-x86_64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.1.12-x86_64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.12-x86_64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.13-x86_64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.13-x86_64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.1.13-x86_64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.13-x86_64.fpk"
       ],
-      "size": 26446785,
-      "sha256": "3673880e87ff0b1043422d1c4a60bec566721c52f52aa5379d040e108e52d87d"
+      "size": 26459527,
+      "sha256": "a20a332ff994bcd1de670c952f9eaac8b031bcc8fb248342125348dd2aad0e36"
     },
     "arm64": {
       "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.12-arm64.fpk",
-        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.12-arm64.fpk",
-        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.1.12-arm64.fpk",
-        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.12-arm64.fpk"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.13-arm64.fpk",
+        "https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.13-arm64.fpk",
+        "https://cdn.jsdelivr.net/gh/sinoquan/FnDepot@main/cowbutler/fpk/cowbutler-1.1.13-arm64.fpk",
+        "https://ghproxy.net/https://raw.githubusercontent.com/sinoquan/FnDepot/main/cowbutler/fpk/cowbutler-1.1.13-arm64.fpk"
       ],
-      "size": 26010116,
-      "sha256": "4e0fe373ab3ba2ceee63e463a9a5d45134a7205deb774932b0fa8f010af72f72"
+      "size": 26034459,
+      "sha256": "cd67f5377e81c9121a4f8ac0670962db619da061d632de128ddd87e4a02ba393"
     }
   },
   "docker_mirrors": [
